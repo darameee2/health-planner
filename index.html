@@ -342,6 +342,65 @@
   }
   html[data-theme="dark"] .toast{background:#e7f3ee;color:#12302a}
   .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* ===== 핵심 목표 트래커 ===== */
+  .goal{padding:13px 0 2px;border-top:1px solid var(--line);margin-top:13px}
+  .goal:first-child{border-top:0;margin-top:0;padding-top:0}
+  .g-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  .g-name{font-size:13.5px;font-weight:800;letter-spacing:-.01em}
+  .g-val{font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.1;color:var(--text)}
+  .g-val small{font-size:10.5px;font-weight:700;color:var(--muted);margin-left:2px}
+  .g-val.warn{color:var(--warn)} .g-val.high{color:var(--danger)} .g-val.good{color:var(--good)}
+  .track{position:relative;height:9px;border-radius:99px;background:var(--card-soft);border:1px solid var(--line);margin:11px 0 5px}
+  .track .zone{position:absolute;top:-3px;bottom:-3px;border-radius:99px;background:var(--good-soft);border:1px dashed var(--good)}
+  .track .dot{position:absolute;top:50%;width:15px;height:15px;margin:-7.5px 0 0 -7.5px;border-radius:50%;background:var(--accent);border:3px solid var(--card);box-shadow:0 1px 5px rgba(16,60,50,.25)}
+  .track .dot.warn{background:var(--warn)} .track .dot.high{background:var(--danger)}
+  .track-lbl{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);font-weight:700}
+  .g-note{font-size:11.5px;color:var(--muted);line-height:1.55;margin-top:7px}
+  .g-note b{color:var(--text);font-weight:800}
+  .hlist{display:flex;flex-direction:column;gap:6px;margin-top:9px}
+  .hbit{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:11px;background:var(--card-soft);text-align:left;border:1px solid transparent;width:100%}
+  .hbit.on{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 24%,transparent)}
+  .hb-box{width:19px;height:19px;flex:none;border-radius:6px;border:1.5px solid var(--line);background:var(--card);display:flex;align-items:center;justify-content:center}
+  .hb-box svg{width:11px;height:11px;opacity:0}
+  .hbit.on .hb-box,.hchip.on .hb-box{background:var(--accent);border-color:var(--accent)}
+  .hbit.on .hb-box svg,.hchip.on .hb-box svg{opacity:1}
+  .hb-main{min-width:0}
+  .hb-main b{display:block;font-size:12.5px;font-weight:700;letter-spacing:-.01em}
+  .hb-main i{display:block;font-size:10.5px;color:var(--muted);font-style:normal;margin-top:2px;line-height:1.35}
+  .sboxes{display:flex;gap:6px;margin-top:9px}
+  .sboxes i{flex:1;height:9px;border-radius:99px;background:var(--card-soft);border:1px solid var(--line);display:block}
+  .sboxes i.on{background:var(--accent);border-color:var(--accent)}
+  .wlog{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+  .wlog span{font-size:11.5px;font-weight:700;padding:5px 8px;border-radius:8px;background:var(--card-soft);border:1px solid var(--line)}
+  .wlog span b{font-weight:800;color:var(--text)}
+  .wlog span em{font-style:normal;font-size:10px;color:var(--muted);margin-left:3px}
+  .g-sep{height:1px;background:var(--line);margin:13px 0 0}
+
+  .goal-chips{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+  .hchip{display:flex;align-items:center;gap:6px;padding:8px 8px;border-radius:10px;background:var(--card-soft);font-size:11.5px;font-weight:700;border:1px solid transparent;text-align:left;letter-spacing:-.01em}
+  .hchip.on{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 24%,transparent);color:var(--accent)}
+  .hchip .hb-box{width:16px;height:16px;border-radius:5px}
+  .mini-goals{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
+  .mg{background:var(--card-soft);border-radius:12px;padding:9px 10px;text-align:left;border:1px solid transparent}
+  .mg span{display:block;font-size:10.5px;font-weight:700;color:var(--muted)}
+  .mg b{display:block;font-size:14px;font-weight:800;letter-spacing:-.01em;margin-top:2px}
+  .mg i{display:block;font-size:10.5px;color:var(--accent);font-weight:700;font-style:normal;margin-top:3px}
+
+  /* 깜빡 방지 체크 */
+  .brow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+  .brow:first-child{border-top:0;padding-top:0}
+  .brow.block{display:block}
+  .bl{font-size:12.5px;font-weight:700}
+  .bl i{display:block;font-size:10.5px;color:var(--muted);font-style:normal;font-weight:600;margin-top:2px;line-height:1.4}
+  .bswitch{width:46px;height:26px;border-radius:99px;background:var(--line);position:relative;flex:none;transition:background .18s}
+  .bswitch i{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .18s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+  .bswitch.on{background:var(--accent)}
+  .bswitch.on i{left:23px}
+  .bseg{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
+  .bseg .tag{font-size:11.5px;padding:5px 9px}
+  .bdone{font-size:12px;font-weight:800;color:var(--good);white-space:nowrap}
+  .bnum{font-size:11.5px;font-weight:800;color:var(--accent);white-space:nowrap}
 </style>
 </head>
 <body>
@@ -368,6 +427,24 @@
       <div class="hmsg" id="todayMsg">오늘도 가볍게 한 줄씩</div>
       <div class="hsub" id="todaySub"></div>
       <div class="chips" id="todayChips"></div>
+    </div>
+
+    <div class="card" id="todayGoalCard">
+      <div class="card-head">
+        <h2>🎯 공복혈당 습관</h2>
+        <span class="pill" id="todayHabitPill">0/4</span>
+      </div>
+      <p class="g-note" id="todayGoalLine" style="margin-top:0"></p>
+      <div class="goal-chips" id="todayHabits"></div>
+      <div class="mini-goals" id="todayMiniGoals"></div>
+    </div>
+
+    <div class="card" id="brainCard">
+      <div class="card-head">
+        <h2>🧠 깜빡 방지 데일리 체크</h2>
+        <span class="pill" id="brainPill">0/4</span>
+      </div>
+      <div id="brainBody"></div>
     </div>
 
     <div class="card">
@@ -476,6 +553,11 @@
 
   <!-- ================= 플랜 ================= -->
   <section class="view hidden" id="view-plan">
+    <div class="card">
+      <div class="card-head"><h2>🎯 핵심 목표 트래커</h2><span class="pill">2024 → 2026</span></div>
+      <div id="goalList"></div>
+    </div>
+
     <div class="card status-card">
       <div class="card-head"><h2>🔎 지금 상태</h2><span class="pill" id="planUpdated">자동 분석</span></div>
       <div class="chips" id="statusChips"></div>
@@ -506,6 +588,7 @@
         <div class="field"><label class="f" for="pWeight">체중 (kg)</label><input type="number" id="pWeight" inputmode="decimal" step="0.1" placeholder="58"></div>
       </div>
       <div class="bmi-row"><span>BMI</span><b id="bmiVal">–</b><span class="badge" id="bmiBadge">키·체중 입력</span></div>
+      <div class="bmi-row"><span>허리둘레</span><b id="waistVal">–</b><span class="badge" id="waistBadge"></span><button class="mini" data-waist="open">재기</button></div>
       <div class="field" style="margin-top:9px"><label class="f" for="pType">8체질</label><select id="pType"></select></div>
     </div>
 
@@ -635,7 +718,9 @@ const TYPES = {
     good: ['돼지고기', '보리', '쌀', '배추·양배추·상추', '오이', '바다생선·조개류', '수박·메론', '포도'],
     bad: ['닭·오리·염소고기', '인삼·홍삼', '생강·고추·카레 등 열성 양념', '사과·귤·망고', '현미·찹쌀', '과식'],
     warnTags: ['매운음식', '열성음식', '카페인', '과식', '야식'],
-    care: '위산 과다·역류성 식도염, 저혈압 경향'
+    care: '위산 과다·역류성 식도염, 저혈압 경향',
+    sugar: '위에 열이 많고 흡수가 빨라 밥·빵·단 음료가 혈당으로 빠르게 올라가요. 남는 에너지는 배(내장지방)에 먼저 쌓여 허리둘레가 늘고, 밤에 매운 야식과 밀가루가 겹치면 다음 날 공복혈당이 5~10mg 올라가기 쉬워요. 같은 양이라도 채소·단백질을 먼저, 밥은 반 공기, 식후 10분 걷기가 답이에요.',
+    menu: ['보리밥 반 공기', '배추·양배추·오이', '고등어·조개·두부', '돼지고기 앞다리살', '달걀·두유', '귀리·보리 식빵']
   },
   '토음체질': {
     han: '土陰', key: 'gastrotonia',
@@ -644,7 +729,9 @@ const TYPES = {
     good: ['돼지고기', '소고기', '해산물', '잎채소'],
     bad: ['고추·파·양파·마늘', '커피', '뿌리채소', '과식·과로'],
     warnTags: ['매운음식', '카페인', '과식', '야식'],
-    care: '부신이 약해 알레르기·피부 반응이 예민, 간담도계 약함'
+    care: '부신이 약해 알레르기·피부 반응이 예민, 간담도계 약함',
+    sugar: '위산은 세지만 위장이 예민해 조금만 먹어도 바로 반응해요. 매운 양념과 커피가 위를 자극하면 다음 끼니를 몰아 먹게 되고, 그때 혈당이 크게 올라요. 소식·규칙이 이 체질의 혈당 관리예요.',
+    menu: ['돼지고기·소고기 살코기', '잎채소 데친 것', '흰살생선', '달걀찜', '보리밥 반 공기']
   },
   '목양체질': {
     han: '木陽', key: 'hepatonia',
@@ -653,7 +740,9 @@ const TYPES = {
     good: ['소고기', '닭·오리', '달걀노른자', '우유·치즈', '뿌리채소'],
     bad: ['잎채소', '해산물', '등푸른 생선', '홍삼'],
     warnTags: ['과식', '야식', '카페인'],
-    care: '고혈압·고혈당·고지혈 경향, 체중 증가 주의'
+    care: '고혈압·고혈당·고지혈 경향, 체중 증가 주의',
+    sugar: '고기를 잘 먹고 흡수도 좋아 살이 붙기 쉬운 체질이에요. 특히 밀가루·단 음료·야식이 겹치면 혈당과 중성지방이 같이 올라가요. 단백질은 그대로 챙기고 탄수화물만 반으로 줄이는 게 핵심이에요.',
+    menu: ['소고기·닭고기 살코기', '달걀', '뿌리채소 구이', '우유·플레인요거트', '현미·잡곡밥 반 공기']
   },
   '목음체질': {
     han: '木陰', key: 'cholecystonia',
@@ -662,7 +751,9 @@ const TYPES = {
     good: ['소고기', '돼지고기', '닭고기', '뿌리채소'],
     bad: ['해산물', '잎채소', '매운 음식', '홍삼'],
     warnTags: ['매운음식', '야식', '과식'],
-    care: '폐·대장 약함, 장 반응이 빠름'
+    care: '폐·대장 약함, 장 반응이 빠름',
+    sugar: '고기·빵·치즈를 잘 먹지만 장이 예민해 식후 더부룩함이 잦아요. 빵·면 같은 정제탄수화물을 고기와 같이 많이 먹으면 혈당이 오르고 배에 쌓여요.',
+    menu: ['소고기·돼지고기 살코기', '뿌리채소', '흰쌀밥 반 공기', '삶은 달걀']
   },
   '금양체질': {
     han: '金陽', key: 'pulmotonia',
@@ -671,7 +762,9 @@ const TYPES = {
     good: ['해산물 전반', '잎채소', '흰쌀'],
     bad: ['육류 전반', '밀가루', '뿌리채소', '매운 음식', '사과·귤'],
     warnTags: ['매운음식', '과식', '야식'],
-    care: '간 해독 기능 약함, 약물 부작용·숙취 심함, 수면 예민'
+    care: '간 해독 기능 약함, 약물 부작용·숙취 심함, 수면 예민',
+    sugar: '간·담이 약해 육류·밀가루·술에 민감하고 숙취가 오래가요. 수면이 예민해 밤에 몸이 깨면 다음 날 혈당과 기억력이 같이 흔들려요.',
+    menu: ['흰살생선·조개', '잎채소·오이', '흰쌀밥 반 공기', '두부']
   },
   '금음체질': {
     han: '金陰', key: 'colonotonia',
@@ -680,7 +773,9 @@ const TYPES = {
     good: ['흰살 생선', '조개류', '배추·양배추·상추·오이'],
     bad: ['육류 전반', '무·당근·고구마·마', '밀가루'],
     warnTags: ['매운음식', '과식'],
-    care: '피부 알레르기·건조 트러블, 약물 부작용 주의'
+    care: '피부 알레르기·건조 트러블, 약물 부작용 주의',
+    sugar: '몸이 마르고 피부가 예민한 대신, 밀가루·육류가 부담이라 끼니를 거르기 쉬워요. 끼니를 거르면 다음 식사에 혈당이 크게 올라요.',
+    menu: ['흰살생선', '조개류', '배추·양배추·오이', '흰쌀밥 반 공기']
   },
   '수양체질': {
     han: '水陽', key: 'renotonia',
@@ -689,7 +784,9 @@ const TYPES = {
     good: ['닭·오리고기', '인삼·홍삼', '생강·계피·마늘'],
     bad: ['돼지고기', '해산물', '찬 음식', '생채소 샐러드'],
     warnTags: ['과식', '야식'],
-    care: '갑상선 대사 저하, 몸이 차고 소화가 느림'
+    care: '갑상선 대사 저하, 몸이 차고 소화가 느림',
+    sugar: '대사가 느려 같은 양을 먹어도 혈당이 오래 높게 머물러요. 찬 음료·생채소로 배를 채우면 소화가 더뎌지니 따뜻한 단백질 위주로 드세요.',
+    menu: ['닭·오리고기', '따뜻한 잎채소', '생강차', '잡곡밥 반 공기']
   },
   '수음체질': {
     han: '水陰', key: 'vesicotonia',
@@ -698,15 +795,27 @@ const TYPES = {
     good: ['닭·오리', '소고기', '사과'],
     bad: ['돼지고기', '찬 음료', '생채소 샐러드', '해산물'],
     warnTags: ['과식', '야식'],
-    care: '갑상선 대사 저하, 위·췌장이 약함, 사우나 금기'
+    care: '갑상선 대사 저하, 위·췌장이 약함, 사우나 금기',
+    sugar: '위·췌장이 약해 과식·야식에 바로 불편해지고, 대사가 느려 혈당이 천천히 오르내려요. 한 번에 많이보다 조금씩 자주가 맞아요.',
+    menu: ['닭·오리·소고기 살코기', '따뜻한 채소', '사과 조금', '잡곡밥 반 공기']
   }
 };
 const TYPE_NAMES = Object.keys(TYPES);
 
-const MEAL_TAGS = ['한식', '단백질', '채소', '면·빵', '매운음식', '열성음식(닭 등)', '카페인', '과식', '야식'];
+const MEAL_TAGS = ['한식', '단백질', '채소', '면·빵', '단음료', '매운음식', '열성음식(닭 등)', '카페인', '과식', '야식'];
 const STOOL_STATES = ['쾌변', '보통', '변비', '묽음'];
 const EX_TYPES = ['걷기/산책', '스트레칭', '유산소', '근력'];
 const MEAL_TYPES = ['아침', '점심', '저녁', '간식', '야식'];
+
+/* 핵심 목표: 공복혈당 104 → 95 미만 · 허리 72 → 67cm대 · 건망증 */
+const GLUCOSE_HABITS = [
+  { id: 'walk', label: '식후 10~15분 걷기', tip: '점심·저녁 먹고 바로 나가기' },
+  { id: 'drink', label: '단 음료·액상과당 0', tip: '물·보리차·탄산수로 대체' },
+  { id: 'order', label: '채소 → 단백질 → 밥', tip: '같은 밥도 순서를 바꾸면 혈당 봉우리가 낮아져요' },
+  { id: 'fast', label: '자기 3시간 전 금식', tip: '야식·단 간식 없이 자기' }
+];
+const SLEEP_OPTS = [{ v: 'good', t: '푹 잤어요' }, { v: 'ok', t: '보통' }, { v: 'bad', t: '뒤척였어요' }];
+const SLIP_OPTS = [{ v: 0, t: '0회' }, { v: 1, t: '1~2회' }, { v: 3, t: '3회+' }];
 
 const CHECK_FIELDS = [
   { k: 'sys', label: '수축기', unit: 'mmHg', ph: '120' },
@@ -735,6 +844,7 @@ function defaults() {
       weight: '60.7',
       type: '토양체질',
       waterGoal: 1800,
+      habitsCustom: false,
       cycle: { length: 28, period: 5 },
       habits: {
         wake: '07:00', sleep: '23:30',
@@ -756,6 +866,12 @@ function defaults() {
       hb: '12.8', cr: '0.9', egfr: '84',
       note: '정상B(경계) · 공복혈당 104(공복혈당장애 의심, 6개월 간격 혈당 체크 권고) · 근력운동 및 신체활동 부족 · 혈압 97/53 저혈압 경향(일어설 때 어지럼 주의)'
     },
+    // 핵심 목표 (2024 → 2026 검진 변화 기준)
+    goals: { glucoseTarget: 95, waistTarget: 67, strengthTarget: 2, waterBrain: 1500 },
+    // 허리둘레 기록: 2024-09-23 65.0cm → 2026-08-27 72.0cm
+    waist: [{ d: '2024-09-23', cm: 65.0 }, { d: '2026-08-27', cm: 72.0 }],
+    // 공복혈당 기록 (현재 값은 checkup.glucose, 비어 있으면 마지막 기록을 씀)
+    gHistory: [{ d: '2024-09-23', v: 85 }, { d: '2026-08-27', v: 104 }],
     days: {},
     periods: [],
     checks: {},
@@ -787,6 +903,10 @@ function migrate(s) {
   out.profile.habits = Object.assign({}, d.profile.habits, (s.profile || {}).habits || {});
   out.profile.family = Array.isArray(out.profile.family) ? out.profile.family : [];
   out.profile.hospital = Array.isArray(out.profile.hospital) ? out.profile.hospital : [];
+  out.goals = Object.assign({}, d.goals, s.goals || {});
+  out.waist = Array.isArray(s.waist) && s.waist.length ? s.waist.slice() : d.waist.slice();
+  out.gHistory = Array.isArray(s.gHistory) && s.gHistory.length ? s.gHistory.slice() : d.gHistory.slice();
+  out.profile.habitsCustom = !!out.profile.habitsCustom;
   out.checkup = Object.assign({}, d.checkup, s.checkup || {});
   // 이전 버전에서 한 번도 입력하지 않은 빈 값은 새 기본값(2026-08 검진·키·체중)으로 채움
   const ck = s.checkup || {};
@@ -871,6 +991,7 @@ function dayData(k) {
   if (!Array.isArray(d.exercises)) d.exercises = [];
   if (!d.stool || typeof d.stool !== 'object') d.stool = { count: 0, state: '' };
   if (typeof d.water !== 'number') d.water = 0;
+  if (!d.brain || typeof d.brain !== 'object') d.brain = { meds: false, sleep: '', slip: '', memo: '' };
   return d;
 }
 function dayPeek(k) { return state.days[k]; }
@@ -922,6 +1043,89 @@ function bmi() {
   const h = num(state.profile.height), w = num(state.profile.weight);
   if (!h || !w) return null;
   return Math.round((w / Math.pow(h / 100, 2)) * 10) / 10;
+}
+
+/* ---- 핵심 목표 계산 ---- */
+function glucoseInfo() {
+  const cur = num(state.checkup.glucose);
+  const target = Number(state.goals && state.goals.glucoseTarget) || 95;
+  const gh = (state.gHistory || []).slice().sort((a, b) => String(a.d).localeCompare(String(b.d)));
+  const first = gh.length ? gh[0] : null;
+  const latest = gh.length ? gh[gh.length - 1] : null;
+  const past = first ? num(first.v) : null;
+  const now = cur != null ? cur : (latest ? num(latest.v) : null);
+  const left = now != null ? Math.round((now - target) * 10) / 10 : null;
+  const cls = now == null ? '' : now < 100 ? 'good' : now < 126 ? 'warn' : 'high';
+  const year = state.checkup.date ? Number(String(state.checkup.date).slice(0, 4)) : (latest ? Number(String(latest.d).slice(0, 4)) : null);
+  const pastYear = first ? Number(String(first.d).slice(0, 4)) : null;
+  return { now, target, past, pastYear, year, left, cls };
+}
+
+function ymdShort(k) {
+  if (!k) return '';
+  const [y, m, d] = String(k).split('-').map(Number);
+  const cy = new Date().getFullYear();
+  const md = `${m}/${d}`;
+  return y !== cy ? `${String(y).slice(2)}.${md}` : md;
+}
+
+function waistInfo() {
+  const log = (state.waist || []).slice().sort((a, b) => String(a.d).localeCompare(String(b.d)));
+  const target = Number(state.goals && state.goals.waistTarget) || 67;
+  const last = log.length ? log[log.length - 1] : null;
+  const first = log.length ? log[0] : null;
+  const now = last ? Number(last.cm) : null;
+  return {
+    log, now, target,
+    first: first ? Number(first.cm) : null,
+    firstYear: first ? Number(String(first.d).slice(0, 4)) : null,
+    d: last ? last.d : null,
+    gap: now != null ? Math.round((now - target) * 10) / 10 : null
+  };
+}
+
+function weekStartKey() {
+  const d = new Date();
+  const wd = (d.getDay() + 6) % 7;   // 월요일 시작
+  const s = new Date(d.getFullYear(), d.getMonth(), d.getDate() - wd);
+  return dkey(s);
+}
+
+function strengthThisWeek() {
+  const start = weekStartKey(), end = today();
+  const target = Number(state.goals && state.goals.strengthTarget) || 2;
+  let n = 0, min = 0;
+  Object.keys(state.days || {}).forEach(k => {
+    if (k < start || k > end) return;
+    ((state.days[k] || {}).exercises || []).forEach(e => {
+      if (String(e.type || '').indexOf('근력') >= 0) { n++; min += Number(e.min) || 0; }
+    });
+  });
+  return { n, min, target };
+}
+
+function fogStats(n) {
+  const keys = windowDays(n || 7);
+  let slip = 0, days = 0, good = 0, meds = 0, memos = 0;
+  keys.forEach(k => {
+    const d = state.days[k];
+    if (!d || !d.brain) return;
+    const b = d.brain;
+    if (b.meds || b.sleep || b.slip !== '' && b.slip != null || b.memo) days++;
+    slip += Number(b.slip) || 0;
+    if (b.sleep === 'good') good++;
+    if (b.meds) meds++;
+    if (b.memo) memos++;
+  });
+  return { slip, days, good, meds, memos, n: n || 7 };
+}
+
+function glucoseDone() {
+  return GLUCOSE_HABITS.filter(h => isChecked('goal_' + h.id, 'short')).length;
+}
+
+function posPct(v, min, max) {
+  return Math.max(0, Math.min(100, (v - min) / (max - min) * 100));
 }
 
 /* ---- 검진 판정 ---- */
@@ -1016,6 +1220,9 @@ function renderToday() {
 
   // chips
   const chips = [];
+  const _g = glucoseInfo(), _w = waistInfo();
+  if (_g.now != null) chips.push({ cls: _g.cls === 'good' ? 'good' : _g.cls, text: `공복혈당 ${_g.now} → ${_g.target}` });
+  if (_w.now != null) chips.push({ cls: _w.gap > 0 ? '' : 'good', text: `허리 ${_w.now} → ${_w.target}cm` });
   chips.push({ cls: pct >= 100 ? 'good' : pct >= 50 ? '' : 'warn', text: `물 ${pct}%` });
   const sh = sleepHours(p.habits.wake, p.habits.sleep);
   if (sh) chips.push({ cls: sh >= 7 ? 'good' : sh >= 6 ? '' : 'warn', text: `수면 ${sh}시간` });
@@ -1083,6 +1290,10 @@ function renderToday() {
     </li>`).join('') : '<li class="empty">가볍게 10분이라도 좋아요.</li>';
   document.getElementById('exTypes').innerHTML = EX_TYPES.map(t =>
     `<button class="tag ${exSel === t ? 'on' : ''}" data-extype="${esc(t)}">${esc(t)}</button>`).join('');
+
+  // 핵심 목표 요약 · 깜빡 방지 체크
+  renderTodayGoals();
+  renderBrain();
 }
 
 function renderCycle(ci) {
@@ -1367,90 +1578,87 @@ function shortPlan() {
   const k = today();
   const d = dayData(k);
   const p = state.profile;
-  const t = typeInfo();
-  const goal = Math.max(200, Number(p.waterGoal) || 1800);
   const s = stats(7);
-  const ci = cycleInfo();
+  const goal = Math.max(200, Number(p.waterGoal) || 1800);
   const sh = sleepHours(p.habits.wake, p.habits.sleep);
+  const g = glucoseInfo();
+  const w = waistInfo();
+  const st = strengthThisWeek();
+  const fog = fogStats(7);
+  const done = glucoseDone();
   const items = [];
   const push = (id, title, why, tone) => items.push({ id, title, why, tone: tone || '' });
 
-  // 0) 검진 소견에서 나온 우선 항목 (2026-08 검진 · 공복혈당 104 · 근력운동 부족)
-  const ck = state.checkup;
-  const gl = num(ck.glucose);
-  if (gl != null && gl >= 100) {
-    push('glucose', `공복혈당 ${fmt(gl)} → 100 미만`, `검진 공복혈당 ${fmt(gl)}mg/dL(공복혈당장애 의심) · 단 음료·흰쌀밥을 줄이고 식후 10분 걷기부터`, 'warn');
+  // 1) 오늘 남은 혈당 습관 — 가장 먼저, 가장 직접적
+  const missing = GLUCOSE_HABITS.filter(h => !isChecked('goal_' + h.id, 'short'));
+  if (missing.length) {
+    const m = missing[0];
+    push('goal_' + m.id, `${m.label} (오늘 ${done}/4)`,
+      `${m.tip} · 공복혈당 ${g.now != null ? g.now : '–'} → ${g.target} 미만으로 가는 핵심 4가지 중 하나예요`, 'warn');
+  } else {
+    push('goal_all', '오늘 혈당 습관 4/4 완료',
+      '식후 걷기·단 음료 0·채소 먼저·금식까지 다 채웠어요. 이런 하루가 쌓여 95 미만이 돼요', 'good');
   }
-  const activityWhy = (ck.note && ck.note.indexOf('근력') >= 0)
-    ? `검진 소견 · 근력운동 및 신체활동 부족${s.exMin ? ` (최근 7일 ${s.exMin}분)` : ''}`
-    : `최근 7일 운동 ${s.exMin}분 · 목표 150분`;
-  push('activity', s.exMin >= 150 ? '지금 운동 페이스 유지 + 근력운동 주 2회' : '근력운동 20분 + 식후 10분 걷기', activityWhy);
 
-  // 1) 물
+  // 2) 근력 — 허리둘레와 혈당을 같이 내리는 유일한 운동
+  if (st.n < st.target) {
+    push('goal_strength', `근력 15분 ${st.target - st.n}회 더 (이번 주 ${st.n}/${st.target})`,
+      '스쿼트·플랭크·버드독·데드버그로 하체·코어를 쓰면 포도당을 먹는 근육 창고가 커져 혈당과 내장지방이 함께 줄어요');
+  } else {
+    push('goal_strength', `이번 주 근력 ${st.n}/${st.target}회 완료 — 페이스 유지`,
+      '큰 근육을 쓰는 근력이 허리둘레·공복혈당에 유산소보다 직접적이에요');
+  }
+
+  // 3) 허리 측정 (7일 넘었으면 다시)
+  const sinceW = w.d ? diffDays(w.d, k) : null;
+  if (w.now == null || sinceW == null || sinceW >= 7) {
+    push('goal_waist', `허리 다시 재기 (지금 ${w.now != null ? w.now + 'cm' : '기록 전'})`,
+      `목표 ${w.target}cm${w.gap > 0 ? `까지 ${w.gap}cm` : ''} · 아침 공복·같은 자리에서 주 1회 재면 변화가 보여요`);
+  }
+
+  // 4) 식단 — 토양체질은 매운 야식·정제탄수화물이 배와 혈당으로 바로 이어짐
+  const tagMap = { '매운음식': '매운 음식', '야식': '야식', '면·빵': '면·빵', '단음료': '단 음료', '과식': '과식' };
+  const night = (s.tags['야식'] || 0) + (s.lateMeals || 0);
+  const cand = [
+    ['매운음식', s.tags['매운음식'] || 0],
+    ['야식', night],
+    ['면·빵', s.tags['면·빵'] || 0],
+    ['단음료', s.tags['단음료'] || 0]
+  ].filter(x => x[1] >= 2).sort((a, b) => b[1] - a[1]);
+  if (cand.length) {
+    const [tag, c] = cand[0];
+    push('goal_diet', `이번 주 ${tagMap[tag]} ${c}회 → 1~2회로`,
+      `토양체질은 위에 열이 많고 흡수가 빨라 ${tagMap[tag]}이 다음 날 공복혈당과 허리로 바로 이어져요`);
+  } else {
+    push('goal_diet', '한 끼는 보리밥 반 공기 + 배추·오이 + 생선·두부',
+      '토양체질에 맞고 혈당이 천천히 오르는 조합 · 흰쌀·빵·국수는 반으로 줄이기');
+  }
+
+  // 5) 건망증 · 머리 맑게
+  if (!fog.days) {
+    push('goal_fog', '오늘 깜빡 횟수·잠을 1분만 남기기',
+      '요즘 건망증이 심해졌다면 원인을 봐야 해요 · 수면과 혈당이 흔들린 날 깜빡이 늘어요', 'fog');
+  } else if (fog.slip >= 3) {
+    push('goal_fog', `이번 주 깜빡 약 ${fog.slip}회 — 잠부터 30분 늘리기`,
+      `푹 잔 날 ${fog.good}일 · 잠이 6시간 아래로 떨어지면 다음 날 기억력이 바로 떨어져요`, 'fog');
+  } else {
+    push('goal_fog', `이번 주 깜빡 약 ${fog.slip}회 — 지금 페이스 유지`,
+      `푹 잔 날 ${fog.good}일 · 한 번에 한 가지, 생각나면 그 자리에서 1줄 메모`, 'fog');
+  }
+
+  // 6) 물 — 탈수도 머리를 멍하게
   if ((d.water || 0) < goal * 0.6) {
-    push('water', `물 ${fmt(goal - (d.water || 0))}ml 더 마시기`, `오늘 ${fmt(d.water || 0)}ml / 목표 ${fmt(goal)}ml · 한 번에 200ml씩`, 'water');
-  } else if ((d.water || 0) < goal) {
-    push('water', `물 ${fmt(goal - (d.water || 0))}ml만 더 채우기`, `오늘 목표까지 조금 남았어요`, 'water');
+    push('water', `물 ${fmt(goal - (d.water || 0))}ml 더 마시기`,
+      `오늘 ${fmt(d.water || 0)}ml · 탈수는 머리를 멍하게 하고 혈당을 흐려요`, 'water');
   }
 
-  // 2) 생리 단계
-  if (ci.has) {
-    if (ci.phase === '생리기') push('phase', '따뜻한 물·철분 챙기기', `생리 ${ci.day}일차 · 찬 음료 대신 따뜻한 차, 시금치·콩·달걀`, 'phase');
-    else if (ci.phase === '여포기') push('phase', '근력 운동 20분 도전', '여포기는 몸이 가장 잘 받는 시기예요', 'phase');
-    else if (ci.phase === '배란기') push('phase', '유산소 30분 + 단백질 챙기기', `배란기 · 다음 생리까지 ${ci.daysToNext}일`, 'phase');
-    else if (ci.phase === '황체기') push('phase', '단 음식·나트륨 줄이기', `황체기 · 붓기와 식욕이 늘기 쉬운 때`, 'phase');
-    else if (ci.phase === '생리 예정') push('phase', '생리 시작 기록 남기기', `예정일이 ${ci.lateDays}일 지났어요 · 스트레스·수면이 늦어지게 할 수 있어요`, 'phase');
+  // 7) 수면 — 실제로 넣은 시간만 언급
+  if (sh && sh < 7) {
+    push('sleep', p.habitsCustom ? `취침 30분 앞당기기 (${p.habits.sleep} → ${shiftHM(p.habits.sleep, -30)})` : '잠 30분 더 자기',
+      `지금 ${sh}시간 · 잠이 모자라면 다음 날 혈당과 기억력이 같이 흔들려요`);
   }
 
-  // 3) 체질 주의 음식
-  const warnTags = t.warnTags || [];
-  const counts = [];
-  warnTags.forEach(tag => {
-    const c = s.tags[tag] || 0;
-    if (tag === '야식') { const c2 = c + s.lateMeals; if (c2 >= 2) counts.push(['야식', c2]); }
-    else if (c >= 2) counts.push([tag, c]);
-  });
-  if (counts.length) {
-    const [tag, c] = counts.sort((a, b) => b[1] - a[1])[0];
-    if (tag === '매운음식') push('spicy', '매운 음식은 이번 주 1번까지만', `최근 7일 매운 음식 ${c}회 · ${state.profile.type}에 열을 올리는 음식이에요`);
-    else if (tag === '카페인') push('caffeine', '카페인은 오후 2시에 끊기', `최근 7일 카페인 ${c}회 · 잠들기 8시간 전이면 수면에 영향`);
-    else if (tag === '야식') push('latenight', '야식은 주 1회로 줄이기', `최근 7일 야식 ${c}회 · 자기 3시간 전엔 위를 비워 두기`);
-    else if (tag === '과식') push('overeat', '과식 줄이기 — 한 공기 반부터', `최근 7일 과식 ${c}회 · ${state.profile.type}은 흡수가 좋아 체중으로 이어져요`);
-    else if (tag === '열성음식') push('heat', '닭고기 대신 돼지고기·생선', `최근 7일 열성 음식 ${c}회 · ${t.good.slice(0, 3).join('·')}이 잘 맞아요`);
-  } else if (t.good.length) {
-    push('goodfood', `${t.good[0]}·${t.good[1] || t.good[0]} 챙겨 먹기`, `${state.profile.type}에 이로운 음식이에요`);
-  }
-
-  // 4) 배변
-  if (s.constip >= 2) push('stool', '아침 공복 물 한 컵 + 채소 반찬', `최근 7일 변비 ${s.constip}일 · 물과 식이섬유가 먼저예요`);
-  else if (s.stool === 0 && s.recordDays >= 2) push('stool', '배변 기록 남겨 보기', '7일 기록이 비어 있어요 · 상태를 알아야 플랜이 맞아요');
-
-  // 5) 수면
-  if (sh && sh < 7) push('sleep', `취침 30분 앞당기기 (${p.habits.sleep} → ${shiftHM(p.habits.sleep, -30)})`, `지금 수면 ${sh}시간 · 7시간을 채우면 회복이 달라져요`);
-  else if (sh) push('sleep', `수면 리듬 유지 (${p.habits.sleep} → ${p.habits.wake})`, `지금 ${sh}시간 잘 자고 있어요 · 주말에도 비슷하게`);
-
-  // 5-1) 최근 병원 진료
-  const nowYm = today().slice(0, 7);
-  const lastYm = addDays(today().slice(0, 7) + '-01', -1).slice(0, 7);
-  const recentHosp = p.hospital.filter(h => h.date === nowYm || h.date === lastYm)
-    .sort((a, b) => (b.date || '').localeCompare(a.date || ''))[0];
-  if (recentHosp) push('hosp', `${recentHosp.place} 처방 약 복용·경과 확인`, `${recentHosp.date} ${recentHosp.note || '진료'} · 증상이 좋아졌는지 이번 주에 살펴보기`);
-
-  // 6) 운동 (부족하면 한 번 더 짚기)
-  if (s.exMin < 30) push('exercise', '이번 주 30분 걷기 3회', `최근 7일 운동 ${s.exMin}분 · 목표 150분`);
-
-  const base = [
-    { id: 'base1', title: '자기 전 스트레칭 10분', why: '잠들기 전 몸을 풀면 수면 질이 올라가요' },
-    { id: 'base2', title: '식후 10분 걷기', why: '식후 혈당과 소화에 도움이 돼요' },
-    { id: 'base3', title: '오늘 물 목표 채우기', why: `목표 ${fmt(goal)}ml` }
-  ];
-  let out = items.slice(0, 6);
-  let i = 0;
-  while (out.length < 3 && i < base.length) {
-    if (!out.some(x => x.id === base[i].id)) out.push(base[i]);
-    i++;
-  }
-  return out.slice(0, 6);
+  return items.slice(0, 6);
 }
 
 function shiftHM(hm, delta) {
@@ -1464,75 +1672,159 @@ function longPlan() {
   const p = state.profile;
   const s = stats(7);
   const sh = sleepHours(p.habits.wake, p.habits.sleep);
+  const g = glucoseInfo();
+  const w = waistInfo();
+  const st = strengthThisWeek();
   const sections = [];
 
-  // 1) 검진 목표
-  const rows = checkRows().filter(r => r.cls === 'warn' || r.cls === 'high')
-    .sort((a, b) => (a.cls === 'high' ? 0 : 1) - (b.cls === 'high' ? 0 : 1));
-  const checkItems = [];
+  /* 1) 공복혈당 */
+  const gItems = [
+    {
+      id: 'lp_glucose',
+      title: `공복혈당 ${g.now != null ? g.now : '–'} → ${g.target} 미만`,
+      why: `2026-08 검진 '공복혈당장애 의심'${g.past != null ? ` · ${g.pastYear}년은 ${g.past}` : ''} · 6개월 뒤 재검(${monthKoAfter(state.checkup.date, 6)})에서 100 미만이 목표`
+    },
+    {
+      id: 'lp_walk',
+      title: '식후 걷기 주 5일 (점심·저녁 10~15분)',
+      why: '식후 혈당 봉우리를 내리는 가장 쉬운 방법 · 식후 걷기가 혈당을 낮춘다는 연구가 많고, 공복혈당도 서서히 따라 내려와요'
+    },
+    {
+      id: 'lp_strength',
+      title: `근력 주 ${st.target}회 · 15분 (스쿼트·플랭크·버드독·데드버그)`,
+      why: '근육은 포도당을 저장하는 창고 · 근력이 늘면 같은 밥을 먹어도 혈당이 덜 올라요'
+    },
+    {
+      id: 'lp_drink',
+      title: '단 음료·액상과당 주 1회 이하',
+      why: '액상과당은 배고픔 없이 간에서 지방으로 가서 공복혈당과 허리둘레를 함께 올려요'
+    },
+    {
+      id: 'lp_night',
+      title: '저녁 9시 이후 금식 (물·차만)',
+      why: '밤에는 인슐린 반응이 둔해져 야식이 다음 날 공복혈당을 5~10mg 올리기 쉬워요'
+    }
+  ];
+  sections.push({ title: `공복혈당 ${g.target} 미만 만들기`, items: gItems });
+
+  /* 2) 허리둘레 */
+  const wItems = [
+    {
+      id: 'lp_waist',
+      title: `허리 ${w.now != null ? w.now + 'cm' : '–'} → ${w.target}cm대`,
+      why: `${w.firstYear || 2024}년 ${w.first || 65}cm → ${w.now || 72}cm(+${w.first ? Math.round((w.now-w.first)*10)/10 : 7}cm) · 3개월 69cm, 6개월 ${w.target}cm대가 현실적인 목표예요`
+    },
+    {
+      id: 'lp_measure',
+      title: '주 1회 아침 공복에 허리 재서 기록',
+      why: '체중보다 허리·배가 먼저 줄어요 · 같은 시간·같은 자리에서 재야 비교가 돼요'
+    },
+    {
+      id: 'lp_mealorder',
+      title: '채소 → 단백질 → 밥 순서 지키기',
+      why: '같은 식사도 순서만 바꾸면 식후 혈당 봉우리가 크게 낮아져요'
+    },
+    {
+      id: 'lp_dinner',
+      title: '저녁은 19시까지, 야식 대신 물·차',
+      why: '토양체질은 흡수가 좋아 밤에 먹은 것이 배에 그대로 쌓여요'
+    },
+    {
+      id: 'lp_squat',
+      title: '하루 3분 스쿼트 30회 (문 손잡이 잡고)',
+      why: '가장 큰 하체 근육을 깨우면 내장지방이 먼저 줄어요'
+    }
+  ];
+  sections.push({ title: `허리 ${w.target}cm대 만들기`, items: wItems });
+
+  /* 3) 체질 식단 — 혈당·허리와 연결 */
+  sections.push({
+    title: `${p.type} 식단 — 혈당·허리 연결`,
+    items: [
+      {
+        id: 'diet_menu',
+        title: `장볼 때: ${(t.menu || t.good).slice(0, 5).join(' · ')}`,
+        why: '이 목록만 장바구니에 담아도 한 주 식단이 맞아요'
+      },
+      {
+        id: 'diet_carb',
+        title: '흰쌀·빵·국수는 반 공기·반 개로',
+        why: '정제탄수화물이 혈당을 가장 빨리 올려요 · 보리·귀리로 바꾸면 흡수가 느려져요'
+      },
+      {
+        id: 'diet_bad',
+        title: `줄일 것: ${t.bad.slice(0, 3).join(' · ')}`,
+        why: `${p.type}에서 열과 흡수를 올리는 음식이에요`
+      },
+      {
+        id: 'diet_protein',
+        title: '아침 단백질 20g (달걀 2개 또는 두부·돼지고기)',
+        why: '아침 단백질이 하루 혈당 변동과 식욕을 줄여요'
+      }
+    ]
+  });
+
+  /* 4) 건망증 · 머리 맑게 */
+  const bItems = [
+    {
+      id: 'brain_sleep',
+      title: p.habitsCustom
+        ? `잠드는 시간·일어나는 시간 30분 안으로 고정 (${p.habits.sleep}~${p.habits.wake})`
+        : '잠드는 시간·일어나는 시간 30분 안으로 고정',
+      why: '수면 리듬이 흔들리면 기억을 정리하는 해마가 먼저 지쳐요'
+    },
+    {
+      id: 'brain_fish',
+      title: '고등어·달걀·견과 주 2~3회 (오메가3)',
+      why: '오메가3는 뇌세포막 재료 · 생선을 주 2회 먹는 사람은 기억력 저하 위험이 낮다는 보고가 있어요'
+    },
+    {
+      id: 'brain_note',
+      title: '생각나면 그 자리에서 1줄 메모',
+      why: '머리로 붙잡지 않고 밖에 적어 두면 깜빡이 줄고 머리가 가벼워져요'
+    },
+    {
+      id: 'brain_water',
+      title: '물 1.5L · 식후 졸림 줄이기',
+      why: '식후 혈당이 급하게 오르면 졸리고 머리가 멍해져요 · 식후 걷기가 그대로 약이 돼요'
+    },
+    {
+      id: 'brain_hb',
+      title: '혈색소 12.8 유지 — 달걀·조개·시금치',
+      why: '2024년 빈혈(11.9)이 있었어요 · 빈혈도 건망증과 피로의 원인이에요'
+    }
+  ];
+  if (!sh || sh >= 7) bItems.push({ id: 'brain_7h', title: '잠 7시간은 계속 지키기', why: `지금 ${sh || '–'}시간 · 잠이 무너지면 혈당과 기억력이 같이 흔들려요` });
+  sections.push({ title: '건망증 · 머리 맑게', items: bItems });
+
+  /* 5) 함께 볼 수치 (다른 경계 항목이 있을 때만) */
+  const rows = checkRows().filter(r => (r.cls === 'warn' || r.cls === 'high') && r.k !== 'glucose');
   if (rows.length) {
-    rows.slice(0, 5).forEach(r => {
-      const recheck = r.k === 'glucose'
-        ? `6개월 간격 재검(${monthKoAfter(state.checkup.date, 6)})`
-        : '3개월 뒤 재검으로 확인';
-      checkItems.push({
+    sections.push({
+      title: '함께 볼 수치',
+      items: rows.slice(0, 4).map(r => ({
         id: 'ck_' + r.k,
         title: `${r.label} ${r.value} → ${r.target}`,
-        why: `${r.cls === 'high' ? '관리필요' : '주의'} · ${recheck}`
-      });
+        why: `${r.cls === 'high' ? '관리필요' : '주의'} · 다음 재검에서 같이 확인`
+      }))
     });
-    if (rows.length > 5) checkItems.push({ id: 'ck_rest', title: `나머지 ${rows.length - 5}항목도 재검에서 함께 확인`, why: '한 번에 묶어서 추적하면 놓치지 않아요' });
-    if (p.family.length) checkItems.push({
-      id: 'ck_fam',
-      title: `가족력(${p.family.map(f => f.name).slice(0, 2).join(', ')}) 관련 항목은 더 촘촘히`, 
-      why: '가족력이 있는 질환은 6개월 간격으로 보는 편이 안전해요'
-    });
-  } else if (Object.keys(state.checkup).some(k => k !== 'date' && k !== 'note' && state.checkup[k] !== '')) {
-    checkItems.push({ id: 'ck_keep', title: '모든 항목 정상 범위 유지', why: '지금 수치를 1년 뒤에도 그대로 지키기' });
-  } else {
-    checkItems.push({ id: 'ck_input', title: '건강검진 수치 입력하기', why: '검진표 숫자를 넣으면 항목별 목표가 자동으로 생겨요' });
   }
-  sections.push({ title: '검진 수치 목표', items: checkItems });
 
-  // 2) 체질 식단
-  sections.push({
-    title: `${p.type} 식단 원칙`,
-    items: [
-      { id: 'diet_good', title: `이로운 음식 매일 1가지: ${t.good.slice(0, 4).join(', ')}`, why: '몸에 맞는 음식이 약이 돼요' },
-      { id: 'diet_bad', title: `줄일 음식: ${t.bad.slice(0, 3).join(', ')}`, why: `${p.type}에서 특히 부담이 되는 음식` },
-      { id: 'diet_time', title: `식사 시간 지키기 (${p.habits.breakfast}·${p.habits.lunch}·${p.habits.dinner})`, why: '위산 분비 리듬을 일정하게' }
-    ]
-  });
-
-  // 3) 운동·수면
-  const remain = Math.max(0, 150 - s.exMin);
-  sections.push({
-    title: '운동 · 수면 루틴',
-    items: [
-      { id: 'ex150', title: '주 150분 유산소 + 주 2회 근력', why: remain > 0 ? `최근 7일 ${s.exMin}분 · 이번 주 ${remain}분 더 채우면 달성` : `최근 7일 ${s.exMin}분 · 이미 목표를 채웠어요` },
-      { id: 'ex_after', title: '식후 10분 걷기 (하루 2회)', why: '식후 혈당 상승을 가장 쉽게 낮추는 방법' },
-      { id: 'sleep7', title: `수면 7시간 (${p.habits.sleep} → ${p.habits.wake})`, why: sh ? `지금 ${sh}시간 · 주말에도 같은 시간에 자고 일어나기` : '취침·기상 시간을 정해 두기' },
-      { id: 'weight', title: '주 1회 같은 시간에 체중 기록', why: '체중보다 4주 흐름이 중요해요' }
-    ]
-  });
-
-  // 4) 팔로업
+  /* 6) 병원 · 재검 팔로업 */
   const fu = [];
-  const hosp = p.hospital.slice().sort((a, b) => b.date.localeCompare(a.date));
-  if (hosp.length) fu.push({ id: 'fu_hosp', title: `${hosp[0].place} 재진 일정 확인`, why: `${hosp[0].date} ${hosp[0].note || '진료'} · 처방 약 복용 후 경과 확인` });
-  const cd = state.checkup.date;
-  const gl2 = num(state.checkup.glucose);
-  if (cd && cd.length >= 7) {
-    if (gl2 != null && gl2 >= 100) {
-      fu.push({
-        id: 'fu_glucose',
-        title: `공복혈당 6개월 뒤 재검 (${monthKoAfter(cd, 6)})`,
-        why: `${fmt(gl2)} · 공복혈당장애 의심 소견 — 100 미만으로 돌아왔는지 확인`
-      });
-    }
-    fu.push({ id: 'fu_check', title: `다음 건강검진 ${monthKoAfter(cd, 12)}`, why: `${ymKo(cd)} 수치와 같은 달에 받으면 비교가 쉬워요` });
-  } else {
-    fu.push({ id: 'fu_check', title: '올해 건강검진 결과로 수치 업데이트', why: '94년생은 2026년 무료 검진 대상 · 연말 몰리기 전에' });
+  if (g.now != null && g.now >= 100) {
+    fu.push({
+      id: 'fu_glucose',
+      title: `공복혈당 재검 ${monthKoAfter(state.checkup.date, 6)}`,
+      why: `${g.now} → ${g.target} 미만으로 돌아왔는지 확인 · 중성지방·당화혈색소도 함께 보면 좋아요`
+    });
+  }
+  const hosp = p.hospital.slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  if (hosp.length) {
+    fu.push({ id: 'fu_hosp', title: `${hosp[0].place} 경과 확인`, why: `${hosp[0].date} ${hosp[0].note || '진료'} · 약을 다 먹은 뒤 증상이 어떤지 적어 두기` });
+  }
+  if (state.checkup.date) {
+    fu.push({ id: 'fu_check', title: `다음 국가건강검진 ${monthKoAfter(state.checkup.date, 12)}`, why: '허리둘레·공복혈당을 같은 달에 재면 2026년과 바로 비교돼요' });
   }
   fu.push({ id: 'fu_period', title: '생리 주기 3개월 기록', why: ci_text() });
   sections.push({ title: '병원 · 재검 팔로업', items: fu });
@@ -1568,7 +1860,9 @@ function isChecked(id, scope) { return !!state.checks[checkKey(id, scope)]; }
 function toggleCheck(id, scope) {
   const k = checkKey(id, scope);
   if (state.checks[k]) delete state.checks[k]; else state.checks[k] = 1;
-  save(); renderPlan();
+  save();
+  renderPlan();
+  if (document.getElementById('todayHabits')) renderToday();
 }
 
 function renderPlan() {
@@ -1578,10 +1872,20 @@ function renderPlan() {
   const goal = Math.max(200, Number(state.profile.waterGoal) || 1800);
   const ci = cycleInfo();
   const sh = sleepHours(state.profile.habits.wake, state.profile.habits.sleep);
+  const g = glucoseInfo();
+  const w = waistInfo();
+  const st = strengthThisWeek();
+  const fog = fogStats(7);
+
+  renderGoalTracker();
 
   const chips = [];
+  if (g.now != null) chips.push({ cls: g.cls === 'good' ? 'good' : g.cls, text: `공복혈당 ${g.now} → ${g.target}` });
+  if (w.now != null) chips.push({ cls: w.gap > 0 ? 'warn' : 'good', text: `허리 ${w.now} → ${w.target}cm` });
+  chips.push({ cls: st.n >= st.target ? 'good' : 'warn', text: `이번 주 근력 ${st.n}/${st.target}회` });
+  chips.push({ cls: glucoseDone() >= 4 ? 'good' : 'warn', text: `오늘 혈당 습관 ${glucoseDone()}/4` });
+  if (fog.days) chips.push({ cls: fog.slip >= 3 ? 'warn' : '', text: `7일 깜빡 약 ${fog.slip}회` });
   chips.push({ cls: (d.water || 0) >= goal ? 'good' : (d.water || 0) >= goal * 0.5 ? '' : 'warn', text: `오늘 물 ${Math.round((d.water || 0) / goal * 100)}%` });
-  chips.push({ cls: s.waterAvg >= goal ? 'good' : '', text: `7일 평균 ${fmt(s.waterAvg)}ml` });
   if (sh) chips.push({ cls: sh >= 7 ? 'good' : 'warn', text: `수면 ${sh}시간` });
   chips.push({ cls: s.exMin >= 150 ? 'good' : '', text: `7일 운동 ${s.exMin}분` });
   chips.push({ cls: s.constip >= 2 ? 'warn' : 'good', text: `배변 ${s.stool}회${s.constip ? ' · 변비 ' + s.constip : ''}` });
@@ -1642,6 +1946,15 @@ function buildSummary() {
   const b = bmi();
   if (b != null) lines.push(`  키 ${p.height}cm / 체중 ${p.weight}kg / BMI ${b}`);
   lines.push(`  수면 ${p.habits.sleep}~${p.habits.wake}${sleepHours(p.habits.wake, p.habits.sleep) ? ` (${sleepHours(p.habits.wake, p.habits.sleep)}시간)` : ''} · 식사 ${p.habits.breakfast}/${p.habits.lunch}/${p.habits.dinner}`);
+  lines.push('');
+  const _g = glucoseInfo(), _w = waistInfo(), _st = strengthThisWeek(), _fog = fogStats(7);
+  lines.push('■ 핵심 목표');
+  lines.push(`- 공복혈당: ${_g.now != null ? _g.now : '–'} → 목표 ${_g.target} 미만${_g.left > 0 ? ` (${_g.left} 남음)` : ''}${_g.past != null ? ` · ${_g.pastYear}년 ${_g.past}` : ''}`);
+  lines.push(`- 허리둘레: ${_w.now != null ? _w.now + 'cm' : '–'} → 목표 ${_w.target}cm${_w.gap > 0 ? ` (${_w.gap}cm 남음)` : ''}${_w.first != null ? ` · ${_w.firstYear}년 ${_w.first}cm` : ''}`);
+  lines.push(`- 이번 주 근력: ${_st.n}/${_st.target}회 · 오늘 혈당 습관 ${glucoseDone()}/4`);
+  lines.push(`- 깜빡 체크 7일: 깜빡 약 ${_fog.slip}회 · 푹 잔 날 ${_fog.good}일 · 약 ${_fog.meds}일 · 메모 ${_fog.memos}일`);
+  const _d = dayData();
+  if (_d.brain && _d.brain.memo) lines.push(`- 오늘 기억할 것: ${_d.brain.memo}`);
   lines.push('');
   lines.push('■ 최근 7일 기록');
   lines.push(`- 물: 평균 ${fmt(s.waterAvg)}ml (목표 ${fmt(p.waterGoal)}ml, 달성 ${s.achieved}일, 기록 ${s.waterDays}일)`);
@@ -1709,6 +2022,340 @@ document.getElementById('copySummary').addEventListener('click', () => {
     });
 });
 
+/* ===== 핵심 목표 트래커 · 깜빡 방지 체크 ===== */
+
+function trackHTML(v, opts) {
+  const { min, max, lo, hi, cls } = opts || {};
+  const zl = posPct(lo, min, max), zh = posPct(hi, min, max);
+  const dot = (v == null) ? '' : `<i class="dot ${cls || ''}" style="left:${posPct(v, min, max).toFixed(1)}%"></i>`;
+  return `<div class="track"><i class="zone" style="left:${zl.toFixed(1)}%;width:${Math.max(2, zh - zl).toFixed(1)}%"></i>${dot}</div>`;
+}
+
+const CHK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg>';
+
+/* ---------- 플랜 탭: 핵심 목표 트래커 ---------- */
+function renderGoalTracker() {
+  const host = document.getElementById('goalList');
+  if (!host) return;
+  const g = glucoseInfo();
+  const w = waistInfo();
+  const st = strengthThisWeek();
+  const fog = fogStats(7);
+  const done = glucoseDone();
+  const fogDone = brainDone();
+  const blocks = [];
+
+  /* 1) 공복혈당 */
+  const gNote = g.now == null
+    ? '검진 수치를 넣으면 지금 위치가 표시돼요'
+    : `${g.past != null ? `${g.pastYear}년 ${g.past} → ${g.year || ''}년 ${g.now}` : `${g.year || ''}년 ${g.now}`}${g.left > 0 ? ` · <b>${g.left} 낮추면 목표</b>` : ' · <b>목표 구간이에요</b>'} · 오늘 습관 <b>${done}/4</b>`;
+  blocks.push(`
+    <div class="goal">
+      <div class="g-top">
+        <span class="g-name">공복혈당</span>
+        <span class="g-val ${g.cls}">${g.now != null ? fmt(g.now) : '–'}<small>mg/dL</small></span>
+      </div>
+      ${trackHTML(g.now, { min: 80, max: 126, lo: 82, hi: g.target, cls: g.cls })}
+      <div class="track-lbl"><span>80</span><span>목표 ${g.target} 미만</span><span>126</span></div>
+      <p class="g-note">${gNote}</p>
+      <div class="goal-chips">
+        ${GLUCOSE_HABITS.map(h => {
+          const on = isChecked('goal_' + h.id, 'short');
+          return `<button class="hchip ${on ? 'on' : ''}" data-check="goal_${h.id}" data-scope="short" aria-pressed="${on}">
+            <span class="hb-box">${CHK_SVG}</span>${esc(h.label)}</button>`;
+        }).join('')}
+      </div>
+      <p class="g-note">체크한 만큼이 <b>${g.now != null ? g.now : '–'} → ${g.target} 미만</b>으로 가는 길이에요. 자세한 이유와 순서는 아래 단기 플랜에 있어요.</p>
+    </div>`);
+
+  /* 2) 허리둘레 + 근력 */
+  let wlog = '';
+  const lg = w.log;
+  for (let i = Math.max(0, lg.length - 4); i < lg.length; i++) {
+    const e = lg[i];
+    const p = i > 0 ? Number(lg[i - 1].cm) : null;
+    const dv = p != null ? Math.round((Number(e.cm) - p) * 10) / 10 : null;
+    wlog += `<span>${ymdShort(e.d)} <b>${e.cm}</b>cm${dv ? `<em>${dv > 0 ? '+' : ''}${dv}</em>` : ''}</span>`;
+  }
+  const wNote = w.now == null
+    ? '아침 공복에 주 1회 재면 변화가 보여요'
+    : `${w.first != null ? `${w.firstYear || 2024}년 ${w.first}cm → 지금 ${w.now}cm` : `지금 ${w.now}cm`}${w.gap > 0 ? ` · <b>목표 ${w.target}cm까지 ${w.gap}cm</b>` : ' · 목표 구간이에요'}`;
+  blocks.push(`
+    <div class="goal">
+      <div class="g-top">
+        <span class="g-name">허리둘레</span>
+        <button class="mini" data-waist="open">+ 오늘 재기</button>
+      </div>
+      <div class="g-top" style="margin-top:3px">
+        <span class="g-val">${w.now != null ? w.now : '–'}<small>cm</small></span>
+        <span class="g-note" style="margin:0">목표 ${w.target}cm</span>
+      </div>
+      ${trackHTML(w.now, { min: 62, max: 76, lo: 66.5, hi: 68.5 })}
+      <div class="track-lbl"><span>62</span><span>목표 ${w.target}cm</span><span>76</span></div>
+      <p class="g-note">${wNote}</p>
+      <div class="wlog">${wlog}</div>
+
+      <div class="g-sep"></div>
+      <div class="g-top" style="margin-top:12px">
+        <span class="g-name">이번 주 근력운동</span>
+        <span class="g-val ${st.n >= st.target ? 'good' : 'warn'}">${st.n}<small>/${st.target}회</small></span>
+      </div>
+      <div class="sboxes">${Array.from({ length: Math.max(st.target, st.n) }).map((_, i) => `<i class="${i < st.n ? 'on' : ''}"></i>`).join('')}</div>
+      <div class="btn-row" style="margin-top:9px">
+        <button class="btn primary small" data-strength="add" data-min="15">+1회 완료 (15분)</button>
+        <button class="btn ghost small" data-strength="undo">되돌리기</button>
+      </div>
+      <p class="g-note"><b>15분 루틴</b> 스쿼트 12회×3 · 플랭크 20초×3 · 버드독 10회×2 · 데드버그 8회×2</p>
+      <p class="g-note">유산소보다 <b>큰 근육(하체·코어)</b>을 쓰는 근력이 포도당을 흡수하는 창고를 늘려서 허리둘레와 공복혈당에 같이 작용해요. 검진 소견도 '근력운동 부족'이었어요.</p>
+    </div>`);
+
+  /* 3) 건망증 · 브레인 포그 */
+  const fogTxt = fog.days
+    ? `이번 주 깜빡 <b>약 ${fog.slip}회</b> · 푹 잔 날 <b>${fog.good}일</b> · 약 <b>${fog.meds}일</b>`
+    : '오늘부터 1분씩 적으면 원인이 보여요';
+  blocks.push(`
+    <div class="goal">
+      <div class="g-top">
+        <span class="g-name">건망증 · 머리 맑게</span>
+        <span class="g-val" style="font-size:15px">오늘 ${fogDone}/4</span>
+      </div>
+      <p class="g-note">${fogTxt}</p>
+      <div class="btn-row" style="margin-top:9px">
+        <button class="btn small" data-jump="brain">오늘 깜빡 체크하기</button>
+      </div>
+      <p class="g-note">혈당이 오르내리거나 잠이 6시간 아래로 떨어진 날은 다음 날 깜빡이 늘어요. 그래서 <b>수면 고정 + 식후 걷기 + 오메가3</b>가 건망증 대책이에요.</p>
+    </div>`);
+
+  host.innerHTML = blocks.join('');
+}
+
+/* ---------- 오늘 탭: 목표 요약 ---------- */
+function renderTodayGoals() {
+  const host = document.getElementById('todayHabits');
+  if (!host) return;
+  const g = glucoseInfo();
+  const w = waistInfo();
+  const st = strengthThisWeek();
+  const fog = fogStats(7);
+  const done = glucoseDone();
+
+  const line = document.getElementById('todayGoalLine');
+  if (line) {
+    line.innerHTML = g.now != null
+      ? `공복혈당 <b>${fmt(g.now)}</b> → <b>${g.target} 미만</b>${g.left > 0 ? ` · ${g.left} 더 낮추기` : ' · 목표 구간'}${g.past != null ? ` · ${g.pastYear}년 ${g.past}` : ''}`
+      : '검진·프로필 탭에 공복혈당을 넣으면 목표가 보여요';
+  }
+  host.innerHTML = GLUCOSE_HABITS.map(h => {
+    const on = isChecked('goal_' + h.id, 'short');
+    return `<button class="hchip ${on ? 'on' : ''}" data-check="goal_${h.id}" data-scope="short" aria-pressed="${on}">
+      <span class="hb-box">${CHK_SVG}</span>${esc(h.label)}</button>`;
+  }).join('');
+  const pill = document.getElementById('todayHabitPill');
+  if (pill) pill.textContent = `${done}/4`;
+
+  const mg = document.getElementById('todayMiniGoals');
+  if (mg) mg.innerHTML = `
+    <button class="mg" data-jump="plan">
+      <span>허리둘레</span>
+      <b>${w.now != null ? `${w.now} → ${w.target}cm` : `목표 ${w.target}cm`}</b>
+      <i>이번 주 근력 ${st.n}/${st.target}회</i>
+    </button>
+    <button class="mg" data-jump="brain">
+      <span>머리 맑게</span>
+      <b>${fog.days ? `깜빡 약 ${fog.slip}회` : '깜빡 기록 전'}</b>
+      <i>${fog.days ? `푹 잔 날 ${fog.good}일 · 오늘 ${brainDone()}/4` : '오늘 1분 체크'}</i>
+    </button>`;
+}
+
+/* ---------- 오늘 탭: 깜빡 방지 데일리 체크 ---------- */
+function brainDone() {
+  const d = dayData();
+  const b = d.brain || {};
+  const goal = Math.max(500, Number(state.goals.waterBrain) || 1500);
+  let n = 0;
+  if (b.meds) n++;
+  if ((d.water || 0) >= goal) n++;
+  if (b.sleep) n++;
+  if (b.slip !== '' && b.slip != null) n++;
+  return n;
+}
+
+function renderBrain() {
+  const host = document.getElementById('brainBody');
+  if (!host) return;
+  const d = dayData();
+  const b = d.brain || (d.brain = { meds: false, sleep: '', slip: '', memo: '' });
+  const goal = Math.max(500, Number(state.goals.waterBrain) || 1500);
+  const water = d.water || 0;
+  const waterOn = water >= goal;
+  const fog = fogStats(7);
+  const slipSel = (b.slip === '' || b.slip == null) ? null : String(b.slip);
+
+  const pill = document.getElementById('brainPill');
+  if (pill) pill.textContent = `오늘 ${brainDone()}/4`;
+
+  host.innerHTML = `
+    <div class="brow">
+      <div class="bl">약·영양제 챙김<i>수피부과 약 · 오메가3</i></div>
+      <button class="bswitch ${b.meds ? 'on' : ''}" data-brain="meds" role="switch" aria-checked="${!!b.meds}" aria-label="약 챙김"><i></i></button>
+    </div>
+    <div class="brow">
+      <div class="bl">물 ${fmt(goal)}ml<i>지금 ${fmt(water)}ml · 물이 부족해도 머리가 멍해져요</i></div>
+      ${waterOn ? '<span class="bdone">✓ 완료</span>' : `<span class="bnum">${fmt(Math.max(0, goal - water))}ml 남음</span>`}
+    </div>
+    <div class="brow block">
+      <div class="bl">어젯밤 잠<i>잠이 짧으면 다음 날 깜빡이 바로 늘어요</i></div>
+      <div class="bseg">${SLEEP_OPTS.map(o => `<button class="tag ${b.sleep === o.v ? 'on' : ''}" data-sleep="${o.v}">${o.t}</button>`).join('')}</div>
+    </div>
+    <div class="brow block">
+      <div class="bl">오늘 깜빡한 횟수<i>숫자로 남기면 원인(수면·혈당)을 같이 볼 수 있어요</i></div>
+      <div class="bseg">${SLIP_OPTS.map(o => `<button class="tag ${slipSel === String(o.v) ? 'on' : ''}" data-slip="${o.v}">${o.t}</button>`).join('')}</div>
+    </div>
+    <div class="field" style="margin-top:11px">
+      <label class="f" for="brainMemo">오늘 꼭 기억할 1줄</label>
+      <input type="text" id="brainMemo" maxlength="80" placeholder="예: 3시 치과 전화 · 저녁 약" value="${esc(b.memo || '')}">
+    </div>
+    <p class="g-note">${fog.days ? `이번 주 깜빡 약 ${fog.slip}회 · 푹 잔 날 ${fog.good}일 · 약 ${fog.meds}일 챙김` : '7일 적으면 잠·혈당 중 무엇이 깜빡을 늘리는지 보여 드려요'}</p>
+    <p class="g-note">적어 두면 기억을 머리에 붙잡지 않아도 돼요. 생각난 그 자리에서 한 줄만 남겨 보세요.</p>`;
+}
+
+/* ---------- 허리둘레 입력 ---------- */
+function openWaistSheet() {
+  const w = waistInfo();
+  openSheet(`<h3>허리둘레 기록</h3>
+    <div class="field"><label class="f" for="sheetWaist">오늘 허리 (cm)</label>
+      <input type="number" id="sheetWaist" inputmode="decimal" step="0.1" min="45" max="130" placeholder="${w.now != null ? w.now : 72}"></div>
+    <p class="note" style="padding:9px 0 0">${w.now != null ? `최근 기록 ${w.now}cm · ` : ''}목표 ${w.target}cm<br>배꼽 높이에서 숨을 내쉬고, 아침 공복에 재면 가장 정확해요.</p>
+    <div class="btn-row"><button class="btn ghost" data-close>취소</button><button class="btn primary" id="sheetWaistSave">저장</button></div>`, () => {
+    const el = document.getElementById('sheetWaist');
+    if (el) el.focus();
+    const btn = document.getElementById('sheetWaistSave');
+    if (btn) btn.onclick = () => {
+      const v = num(el.value);
+      if (v == null || v < 45 || v > 130) { toast('45~130cm 사이로 입력해 주세요'); return; }
+      saveWaist(v);
+    };
+  });
+}
+
+function saveWaist(cm) {
+  const before = waistInfo().now;
+  const k = today();
+  state.waist = (state.waist || []).filter(x => x.d !== k);
+  state.waist.push({ d: k, cm: Math.round(cm * 10) / 10 });
+  state.waist.sort((a, b) => String(a.d).localeCompare(String(b.d)));
+  save(true);
+  closeSheet();
+  renderPlan(); renderToday(); renderWaistRow();
+  const now = waistInfo().now;
+  const dv = before != null ? Math.round((now - before) * 10) / 10 : null;
+  toast(dv == null || dv === 0
+    ? `허리 ${now}cm 기록했어요`
+    : dv < 0 ? `허리 ${now}cm · ${Math.abs(dv)}cm 줄었어요!` : `허리 ${now}cm · ${dv}cm 늘었어요`);
+}
+
+function renderWaistRow() {
+  const el = document.getElementById('waistVal');
+  if (!el) return;
+  const w = waistInfo();
+  el.textContent = w.now != null ? w.now : '–';
+  const bd = document.getElementById('waistBadge');
+  if (!bd) return;
+  if (w.now == null) { bd.className = 'badge'; bd.textContent = '미입력'; return; }
+  if (w.gap != null && w.gap <= 0) { bd.className = 'badge good'; bd.textContent = '목표 도달'; return; }
+  if (w.now >= 85) { bd.className = 'badge high'; bd.textContent = '복부비만'; return; }
+  bd.className = 'badge warn';
+  bd.textContent = `목표까지 ${w.gap}cm`;
+}
+
+/* ---------- 근력 빠른 기록 ---------- */
+function addQuickStrength() {
+  const d = dayData();
+  d.exercises.push({ id: uid(), type: '근력', min: 15 });
+  save();
+  renderToday(); renderPlan();
+  const st = strengthThisWeek();
+  toast(st.n >= st.target ? `근력 15분 완료 · 이번 주 ${st.n}/${st.target}회 달성!` : `근력 15분 기록 · 이번 주 ${st.n}/${st.target}회`);
+}
+
+function undoQuickStrength() {
+  const d = dayData();
+  let idx = -1;
+  d.exercises.forEach((e, i) => { if (String(e.type || '').indexOf('근력') >= 0) idx = i; });
+  if (idx < 0) { toast('오늘 기록한 근력운동이 없어요'); return; }
+  d.exercises.splice(idx, 1);
+  save();
+  renderToday(); renderPlan();
+  toast('근력 기록 하나를 지웠어요');
+}
+
+/* ---------- 이벤트 ---------- */
+['goalList', 'todayHabits'].forEach(id => {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.addEventListener('click', e => {
+    const c = e.target.closest('[data-check]');
+    if (c) { toggleCheck(c.dataset.check, c.dataset.scope || 'short'); return; }
+    const s = e.target.closest('[data-strength]');
+    if (s) { if (s.dataset.strength === 'add') addQuickStrength(); else undoQuickStrength(); return; }
+    if (e.target.closest('[data-waist]')) { openWaistSheet(); return; }
+  });
+});
+
+const brainHost = document.getElementById('brainBody');
+if (brainHost) {
+  brainHost.addEventListener('click', e => {
+    const m = e.target.closest('[data-brain]');
+    if (m) {
+      const d = dayData();
+      d.brain.meds = !d.brain.meds;
+      save(); renderBrain(); renderTodayGoals(); renderPlan();
+      toast(d.brain.meds ? '약·영양제 챙김 표시했어요' : '약·영양제 표시를 지웠어요');
+      return;
+    }
+    const s = e.target.closest('[data-sleep]');
+    if (s) {
+      const d = dayData();
+      d.brain.sleep = d.brain.sleep === s.dataset.sleep ? '' : s.dataset.sleep;
+      save(); renderBrain(); renderTodayGoals(); renderPlan();
+      return;
+    }
+    const p = e.target.closest('[data-slip]');
+    if (p) {
+      const d = dayData();
+      d.brain.slip = String(d.brain.slip) === p.dataset.slip ? '' : Number(p.dataset.slip);
+      save(); renderBrain(); renderTodayGoals(); renderPlan();
+    }
+  });
+  brainHost.addEventListener('input', e => {
+    if (e.target.id !== 'brainMemo') return;
+    const d = dayData();
+    d.brain.memo = e.target.value;
+    save();
+    renderTodayGoals();
+  });
+}
+
+/* 탭 이동 · 허리 입력 (헤더/다른 탭에서도) */
+document.addEventListener('click', e => {
+  const j = e.target.closest('[data-jump]');
+  if (j) {
+    const to = j.dataset.jump;
+    if (to === 'plan') showTab('plan');
+    else if (to === 'check') showTab('check');
+    else if (to === 'brain') {
+      showTab('today');
+      setTimeout(() => {
+        const el = document.getElementById('brainCard');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 60);
+    }
+    return;
+  }
+  const wb = e.target.closest('[data-waist]');
+  if (wb && !wb.closest('#goalList')) { openWaistSheet(); }
+});
+
 /* ===== 검진·프로필 탭 ===== */
 function openSheet(html, after) {
   const host = document.getElementById('sheetHost');
@@ -1769,6 +2416,7 @@ function renderCheckTab() {
   };
 
   renderBmi();
+  renderWaistRow();
   refreshCheckBadges();
   updateCheckDateKo();
   renderGuide();
@@ -1819,14 +2467,22 @@ function refreshCheckBadges() {
 
 function renderGuide() {
   const t = typeInfo();
-  document.getElementById('guidePill').textContent = `${state.profile.type}`;
+  const p = state.profile;
+  const menu = t.menu || t.good;
+  document.getElementById('guidePill').textContent = `${p.type}`;
   document.getElementById('guideBody').innerHTML = `
-    <div class="guide-head"><b>${t.han} ${esc(state.profile.type)}</b></div>
+    <div class="guide-head"><b>${t.han} ${esc(p.type)}</b></div>
     <p class="note" style="padding:0 0 8px">${esc(t.summary)}</p>
     <div class="note" style="padding:0 0 8px"><b>장부 균형</b> · ${esc(t.organs)}<br><b>잘 살펴볼 점</b> · ${esc(t.care)}</div>
-    <div class="small" style="font-weight:800;color:var(--good);margin-top:6px">이로운 음식</div>
+    <div style="background:var(--card-soft);border-radius:12px;padding:11px 12px;margin-top:4px">
+      <div class="small" style="font-weight:800;color:var(--accent);margin-bottom:5px">왜 이 체질이 혈당·허리와 이어질까</div>
+      <p class="note" style="padding:0">${esc(t.sugar || `정제탄수화물·단 음료는 ${p.type}도 똑같이 혈당을 올리고, 남는 에너지는 배에 쌓여요.`)}</p>
+    </div>
+    <div class="small" style="font-weight:800;color:var(--good);margin-top:11px">장볼 때 담을 것 (혈당·허리 기준)</div>
+    <div class="glist">${menu.map(g => `<span>${esc(g)}</span>`).join('')}</div>
+    <div class="small" style="font-weight:800;color:var(--good);margin-top:11px">이로운 음식</div>
     <div class="glist">${t.good.map(g => `<span>${esc(g)}</span>`).join('')}</div>
-    <div class="small" style="font-weight:800;color:var(--danger);margin-top:10px">줄일 음식</div>
+    <div class="small" style="font-weight:800;color:var(--danger);margin-top:11px">줄일 음식</div>
     <div class="glist bad">${t.bad.map(g => `<span>${esc(g)}</span>`).join('')}</div>
     <p class="note" style="padding:10px 0 0">체질은 한의사 진단으로 확인하는 참고 정보예요.</p>`;
 }
@@ -1873,7 +2529,11 @@ function renderHabits() {
   Object.keys(map).forEach(id => {
     const el = document.getElementById(id);
     el.value = h[map[id]] || '';
-    el.oninput = () => { state.profile.habits[map[id]] = el.value; save(); renderPlan(); };
+    el.oninput = () => {
+      state.profile.habits[map[id]] = el.value;
+      state.profile.habitsCustom = true;
+      save(); renderPlan();
+    };
   });
 }
 
