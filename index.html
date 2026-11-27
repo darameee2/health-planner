@@ -1,0 +1,2162 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f6f7f3" id="themeColor">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="다영 건강노트">
+<meta name="description" content="검진 수치·8체질·생활 습관을 한 곳에 기록하고 단기·장기 건강 플랜을 받아 보는 개인용 건강 노트">
+<title>다영 님 건강노트</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23119d8b'/%3E%3Cpath d='M32 48s-14-8.6-14-18a8 8 0 0 1 14-5.3A8 8 0 0 1 46 30c0 9.4-14 18-14 18z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#f5f7f3;
+    --bg-blur:rgba(245,247,243,.92);
+    --card:#ffffff;
+    --card-soft:#f0f5f1;
+    --line:#e3e8e2;
+    --text:#1d2a25;
+    --muted:#6b7c74;
+    --accent:#119d8b;
+    --accent-2:#4cc3a9;
+    --accent-ink:#ffffff;
+    --accent-soft:#e2f4ef;
+    --good:#2c9468;
+    --good-soft:#e4f5ec;
+    --warn:#c47a12;
+    --warn-soft:#fdf2e0;
+    --danger:#c2544a;
+    --danger-soft:#fbe9e7;
+    --shadow:0 2px 10px rgba(28,58,48,.06);
+    --radius:18px;
+  }
+  html[data-theme="dark"]{
+    --bg:#0e1613;
+    --bg-blur:rgba(14,22,19,.92);
+    --card:#16211d;
+    --card-soft:#1b2924;
+    --line:#26352f;
+    --text:#e7f0eb;
+    --muted:#93a79e;
+    --accent:#3ecfb2;
+    --accent-2:#2fae95;
+    --accent-ink:#06231d;
+    --accent-soft:#15332c;
+    --good:#5fd3a2;
+    --good-soft:#14332a;
+    --warn:#e6b25c;
+    --warn-soft:#332a16;
+    --danger:#ef8b80;
+    --danger-soft:#3a1f1c;
+    --shadow:0 2px 12px rgba(0,0,0,.28);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",Roboto,sans-serif;
+    font-size:15px;
+    line-height:1.5;
+    min-height:100vh;
+    min-height:100dvh;
+    -webkit-font-smoothing:antialiased;
+    overscroll-behavior-y:contain;
+  }
+  button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer;touch-action:manipulation;border:0;background:none}
+  input,select,textarea{font-family:inherit;font-size:15px;color:var(--text)}
+  h1,h2,h3,p{margin:0}
+  ul{margin:0;padding:0;list-style:none}
+  .hidden{display:none !important}
+  .muted{color:var(--muted)}
+  .small{font-size:12.5px}
+  .app{max-width:440px;margin:0 auto;min-height:100dvh;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+
+  /* header */
+  .topbar{
+    position:sticky;top:0;z-index:30;
+    background:var(--bg-blur);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;
+    border-bottom:1px solid transparent;
+    transition:border-color .2s;
+  }
+  .topbar.scrolled{border-bottom-color:var(--line)}
+  .topbar-in{display:flex;align-items:center;gap:10px}
+  .brand-mark{
+    width:38px;height:38px;flex:none;border-radius:13px;
+    background:linear-gradient(150deg,var(--accent),var(--accent-2));
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 3px 10px rgba(17,157,139,.28);
+  }
+  .brand-mark svg{width:21px;height:21px;display:block}
+  .brand-txt{min-width:0;flex:1}
+  .brand-txt h1{font-size:16px;font-weight:800;letter-spacing:-.02em;line-height:1.25}
+  .brand-txt p{font-size:11.5px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .icon-btn{
+    width:36px;height:36px;flex:none;border-radius:12px;
+    border:1px solid var(--line);background:var(--card);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .icon-btn svg{width:18px;height:18px;display:block}
+
+  .view{padding:14px 16px 8px;display:flex;flex-direction:column;gap:12px}
+
+  /* hero */
+  .hero{
+    background:linear-gradient(135deg,var(--accent-soft),var(--card) 72%);
+    border:1px solid var(--line);border-radius:var(--radius);
+    padding:14px 15px;box-shadow:var(--shadow);
+  }
+  .hero .hdate{font-size:12.5px;font-weight:700;color:var(--accent);letter-spacing:.01em}
+  .hero .hmsg{font-size:15.5px;font-weight:700;margin-top:3px;line-height:1.4;letter-spacing:-.01em}
+  .hero .hsub{font-size:12.5px;color:var(--muted);margin-top:3px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .chip{
+    display:inline-flex;align-items:center;gap:4px;
+    font-size:11.5px;font-weight:600;padding:4px 9px;border-radius:999px;
+    background:var(--card);border:1px solid var(--line);color:var(--text);
+  }
+  .chip.good{background:var(--good-soft);border-color:transparent;color:var(--good)}
+  .chip.warn{background:var(--warn-soft);border-color:transparent;color:var(--warn)}
+  .chip.bad{background:var(--danger-soft);border-color:transparent;color:var(--danger)}
+
+  /* card */
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:14px 15px;box-shadow:var(--shadow);
+  }
+  .card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:11px}
+  .card-head h2{font-size:14.5px;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:6px}
+  .card-head .pill{
+    font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;
+    background:var(--accent-soft);color:var(--accent);white-space:nowrap;
+  }
+  .mini{
+    font-size:12px;font-weight:700;color:var(--accent);
+    padding:5px 9px;border-radius:9px;background:var(--accent-soft);
+  }
+  .note{font-size:12px;color:var(--muted);line-height:1.55;padding:0 4px}
+
+  /* buttons */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:5px;
+    padding:9px 13px;border-radius:11px;font-size:13.5px;font-weight:700;
+    background:var(--card-soft);color:var(--text);border:1px solid var(--line);
+    transition:transform .08s;
+  }
+  .btn:active{transform:scale(.97)}
+  .btn.primary{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+  .btn.ghost{background:transparent}
+  .btn.danger{background:var(--danger-soft);color:var(--danger);border-color:transparent}
+  .btn.small{padding:7px 10px;font-size:12.5px}
+  .btn.wide{width:100%;padding:12px;font-size:14px;border-radius:13px}
+  .btn-row{display:flex;gap:7px;flex-wrap:wrap}
+
+  /* water */
+  .water-row{display:flex;align-items:center;gap:14px}
+  .ring{position:relative;width:82px;height:82px;flex:none}
+  .ring svg{width:82px;height:82px;transform:rotate(-90deg)}
+  .ring .ring-bg{fill:none;stroke:var(--accent-soft);stroke-width:8}
+  .ring .ring-fg{fill:none;stroke:var(--accent);stroke-width:8;stroke-linecap:round;transition:stroke-dashoffset .45s ease}
+  .ring .ring-pct{
+    position:absolute;inset:0;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;line-height:1.05;
+  }
+  .ring .ring-pct b{font-size:19px;font-weight:800}
+  .ring .ring-pct span{font-size:10px;color:var(--muted);font-weight:700}
+  .water-info{flex:1;min-width:0}
+  .water-num{font-size:13px;color:var(--muted)}
+  .water-num b{font-size:20px;color:var(--text);font-weight:800;letter-spacing:-.02em}
+  .water-hint{font-size:12px;color:var(--accent);font-weight:700;margin-top:2px}
+  .water-info .btn-row{margin-top:9px}
+  .water-info .btn-row{margin-top:9px;flex-wrap:nowrap}
+  .water-info .btn{padding:8px 10px;font-size:13px;flex:1;min-width:0}
+  .water-info #waterUndo{flex:0 0 38px;padding:8px 0;font-size:15px}
+
+  /* stool */
+  .stool-stepper{display:flex;align-items:center;justify-content:center;gap:18px;margin:2px 0 12px}
+  .stool-num{min-width:64px;text-align:center;line-height:1}
+  .stool-num b{font-size:26px;font-weight:800;letter-spacing:-.02em}
+  .stool-num span{font-size:12px;color:var(--muted);font-weight:700;margin-left:2px}
+  .stool-states{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .stool-states .tag{text-align:center;padding:7px 2px}
+
+  /* list & plan */
+  .list{display:flex;flex-direction:column;gap:7px}
+  .item{
+    display:flex;align-items:flex-start;gap:9px;padding:9px 10px;
+    background:var(--card-soft);border-radius:12px;
+  }
+  .item .it-main{flex:1;min-width:0}
+  .item .it-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .item .it-title{font-size:13.5px;font-weight:700}
+  .item .it-sub{font-size:12px;color:var(--muted);margin-top:2px}
+  .item .it-time{font-size:11.5px;font-weight:700;color:var(--accent);white-space:nowrap}
+  .item img.thumb{width:44px;height:44px;border-radius:9px;object-fit:cover;flex:none}
+  img.thumb{width:46px;height:46px;border-radius:10px;object-fit:cover;flex:none;border:1px solid var(--line)}
+  .del{width:26px;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--muted);flex:none}
+  .del svg{width:14px;height:14px}
+  .empty{font-size:12.5px;color:var(--muted);text-align:center;padding:8px 0}
+
+  .tag-label{font-size:12px;font-weight:700;color:var(--muted);margin:10px 0 6px}
+  .tags{display:flex;flex-wrap:wrap;gap:6px}
+  .tag{
+    font-size:12.5px;font-weight:600;padding:6px 10px;border-radius:999px;
+    background:var(--card-soft);border:1px solid var(--line);color:var(--text);
+  }
+  .tag.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+
+  /* forms */
+  label.f{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px}
+  .field{display:flex;flex-direction:column}
+  input[type=text],input[type=number],input[type=date],input[type=month],input[type=time],select,textarea{
+    width:100%;padding:9px 10px;border-radius:10px;border:1px solid var(--line);
+    background:var(--bg);outline:none;font-size:14px;
+  }
+  input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+  textarea{resize:vertical;min-height:58px;line-height:1.5}
+  #cNote{min-height:92px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .form{padding-top:4px}
+  .form .field+.field,.form .field+.grid2,.form .grid2+.field,.form .field+.tags,.form .tags+.btn-row,.form .photo-row,.form .grid2+.grid2{margin-top:9px}
+  .photo-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+  /* badge */
+  .badge{
+    display:inline-block;font-size:11px;font-weight:800;padding:2px 7px;border-radius:6px;
+    background:var(--card-soft);color:var(--muted);white-space:nowrap;
+  }
+  .badge.good{background:var(--good-soft);color:var(--good)}
+  .badge.warn{background:var(--warn-soft);color:var(--warn)}
+  .badge.high{background:var(--danger-soft);color:var(--danger)}
+
+  /* check fields */
+  .cf{display:flex;flex-direction:column;gap:3px;padding:8px 9px;background:var(--card-soft);border-radius:11px}
+  .cf .cf-top{display:flex;align-items:center;justify-content:space-between;gap:4px}
+  .cf .cf-top span{font-size:11.5px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cf input{padding:4px 0;border:0;background:transparent;font-size:16px;font-weight:800}
+  .cf input::placeholder{font-weight:600;color:var(--muted);opacity:.6}
+  .cf .cf-unit{font-size:10.5px;color:var(--muted);font-weight:600}
+  .bmi-row{display:flex;align-items:center;gap:8px;margin-top:9px;padding:9px 11px;background:var(--card-soft);border-radius:11px;font-size:12.5px;color:var(--muted);font-weight:700}
+  .bmi-row b{font-size:17px;color:var(--text)}
+
+  /* cycle */
+  .cycle-box{background:var(--card-soft);border-radius:12px;padding:11px 12px;margin-bottom:10px}
+  .cycle-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  .cycle-top b{font-size:15px;font-weight:800;letter-spacing:-.01em}
+  .cycle-top span{font-size:11.5px;color:var(--muted);font-weight:700}
+  .cbar{height:7px;border-radius:99px;background:var(--line);margin-top:8px;overflow:hidden}
+  .cbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .4s}
+  .cycle-meta{font-size:12px;color:var(--muted);margin-top:7px;line-height:1.5}
+
+  /* plan */
+  .status-card .chips{margin-top:0}
+  .plan-list li{
+    display:flex;gap:9px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);
+  }
+  .plan-list li:first-child{border-top:0;padding-top:0}
+  .tick{
+    width:22px;height:22px;flex:none;border-radius:7px;border:1.6px solid var(--line);
+    background:var(--card);margin-top:1px;display:flex;align-items:center;justify-content:center;
+    transition:background .15s,border-color .15s;
+  }
+  .tick svg{width:13px;height:13px;opacity:0;transition:opacity .15s}
+  .tick.on{background:var(--accent);border-color:var(--accent)}
+  .tick.on svg{opacity:1}
+  .plan-body{flex:1;min-width:0}
+  .plan-body b{font-size:13.5px;font-weight:700;display:block;letter-spacing:-.01em}
+  .plan-body p{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.5}
+  .plan-list li.done .plan-body b{text-decoration:line-through;color:var(--muted)}
+  .lsection{margin-top:12px}
+  .lsection:first-child{margin-top:0}
+  .lsection h3{font-size:12.5px;font-weight:800;color:var(--accent);letter-spacing:.01em;margin-bottom:5px;display:flex;align-items:center;gap:5px}
+  .lsection .plan-list li{padding:8px 0}
+
+  /* charts */
+  .seg{display:flex;gap:4px;background:var(--card-soft);padding:3px;border-radius:11px;margin-bottom:10px}
+  .seg button{flex:1;padding:6px 0;border-radius:9px;font-size:12.5px;font-weight:700;color:var(--muted)}
+  .seg button.on{background:var(--card);color:var(--accent);box-shadow:0 1px 4px rgba(20,50,40,.08)}
+  .chart{display:flex;align-items:flex-end;gap:6px;height:96px;padding-top:4px}
+  .chart .col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;height:100%}
+  .chart .bar{width:100%;max-width:26px;height:100%;border-radius:6px 6px 3px 3px;background:var(--card-soft);position:relative;overflow:hidden}
+  .chart .bar i{position:absolute;left:0;right:0;bottom:0;border-radius:6px 6px 3px 3px;background:var(--accent);height:0;transition:height .4s}
+  .chart .day{font-size:10px;color:var(--muted);font-weight:700}
+  .chart .col.today .day{color:var(--accent)}
+  .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+  .stat{background:var(--card-soft);border-radius:11px;padding:9px 11px}
+  .stat span{font-size:11.5px;color:var(--muted);font-weight:700;display:block}
+  .stat b{font-size:15px;font-weight:800;letter-spacing:-.01em}
+  .heat{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}
+  .heat i{aspect-ratio:1;border-radius:6px;background:var(--card-soft);display:block}
+  .heat i.l1{background:var(--accent-soft)}
+  .heat i.l2{background:color-mix(in srgb,var(--accent) 45%,var(--card))}
+  .heat i.l3{background:var(--accent)}
+  .heat i.today{outline:2px solid var(--accent);outline-offset:1px}
+
+  /* checkup guide */
+  .guide-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+  .guide-head b{font-size:14px;font-weight:800}
+  .glist{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+  .glist span{font-size:11.5px;font-weight:600;padding:3px 8px;border-radius:7px;background:var(--good-soft);color:var(--good)}
+  .glist.bad span{background:var(--danger-soft);color:var(--danger)}
+
+  /* tabbar */
+  .tabbar{
+    position:fixed;left:0;right:0;bottom:0;z-index:40;
+    background:var(--bg-blur);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+    border-top:1px solid var(--line);
+    padding:6px 8px calc(6px + env(safe-area-inset-bottom));
+  }
+  .tabbar-in{max-width:440px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+  .tab{
+    display:flex;flex-direction:column;align-items:center;gap:3px;
+    padding:6px 2px;border-radius:11px;color:var(--muted);
+    font-size:10.5px;font-weight:700;letter-spacing:-.01em;
+  }
+  .tab svg{width:21px;height:21px;display:block}
+  .tab.on{color:var(--accent);background:var(--accent-soft)}
+
+  /* sheet & toast */
+  .sheet-wrap{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:rgba(10,22,18,.42);padding:0;animation:fade .18s ease}
+  .sheet{
+    width:100%;max-width:440px;background:var(--card);border-radius:20px 20px 0 0;
+    padding:16px 16px calc(16px + env(safe-area-inset-bottom));
+    animation:up .22s cubic-bezier(.2,.9,.3,1);max-height:88vh;overflow:auto;
+  }
+  .sheet h3{font-size:15.5px;font-weight:800;margin-bottom:12px}
+  .sheet .btn-row{margin-top:14px}
+  .sheet .btn{flex:1}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  @keyframes up{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}
+  .toast{
+    position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,8px);
+    background:#12302a;color:#eaf7f3;font-size:12.5px;font-weight:700;
+    padding:9px 15px;border-radius:999px;z-index:80;opacity:0;pointer-events:none;
+    transition:opacity .2s,transform .2s;max-width:88%;text-align:center;
+  }
+  html[data-theme="dark"] .toast{background:#e7f3ee;color:#12302a}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar" id="topbar">
+    <div class="topbar-in">
+      <div class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-4.3-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.7-7 9-7 9z" fill="#fff"/><path d="M7.5 12h2l1-2.2 1.6 4 1.2-1.8h2.2" stroke="#119d8b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="brand-txt">
+        <h1>다영 님 건강노트</h1>
+        <p id="brandSub">오늘도 가볍게 한 줄씩</p>
+      </div>
+      <button class="icon-btn" id="themeBtn" aria-label="테마 바꾸기">
+        <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ================= 오늘 ================= -->
+  <section class="view" id="view-today">
+    <div class="hero">
+      <div class="hdate" id="todayDate">11월 28일 금요일</div>
+      <div class="hmsg" id="todayMsg">오늘도 가볍게 한 줄씩</div>
+      <div class="hsub" id="todaySub"></div>
+      <div class="chips" id="todayChips"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>💧 물 섭취</h2>
+        <button class="mini" id="waterGoalBtn">목표 수정</button>
+      </div>
+      <div class="water-row">
+        <div class="ring">
+          <svg viewBox="0 0 84 84" aria-hidden="true">
+            <circle class="ring-bg" cx="42" cy="42" r="34"></circle>
+            <circle class="ring-fg" id="waterRing" cx="42" cy="42" r="34" stroke-dasharray="213.6" stroke-dashoffset="213.6"></circle>
+          </svg>
+          <div class="ring-pct"><b id="waterPct">0%</b><span id="waterRingSub">달성</span></div>
+        </div>
+        <div class="water-info">
+          <div class="water-num"><b id="waterNow">0</b> / <span id="waterGoalLabel">1,800</span> ml</div>
+          <div class="water-hint" id="waterHint">물 한 잔으로 시작해 볼까요?</div>
+          <div class="btn-row">
+            <button class="btn primary" data-water="200">+200ml</button>
+            <button class="btn primary" data-water="500">+500ml</button>
+            <button class="btn ghost" id="waterUndo" aria-label="200ml 되돌리기">−</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>🍚 식단</h2>
+        <button class="mini" id="mealFormBtn">+ 기록</button>
+      </div>
+      <ul class="list" id="mealList"></ul>
+      <form class="form hidden" id="mealForm">
+        <div class="grid2">
+          <div class="field"><label class="f" for="mealTime">시간</label><input type="time" id="mealTime"></div>
+          <div class="field"><label class="f" for="mealType">구분</label>
+            <select id="mealType">
+              <option>아침</option><option>점심</option><option>저녁</option><option>간식</option><option>야식</option>
+            </select>
+          </div>
+        </div>
+        <div class="field"><label class="f" for="mealMenu">메뉴 한 줄</label><input type="text" id="mealMenu" placeholder="예: 보리밥, 된장국, 배추김치"></div>
+        <div class="tag-label">빠른 태그</div>
+        <div class="tags" id="mealTags"></div>
+        <div class="photo-row">
+          <input type="file" accept="image/*" id="mealPhoto" class="hidden">
+          <button type="button" class="btn small" id="mealPhotoBtn">📷 사진 첨부</button>
+          <img id="mealPhotoPrev" class="thumb hidden" alt="식단 사진 미리보기">
+          <button type="button" class="mini hidden" id="mealPhotoClear">삭제</button>
+        </div>
+        <div class="btn-row">
+          <button class="btn primary" type="submit">저장</button>
+          <button class="btn ghost" type="button" id="mealCancel">취소</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>🚽 배변</h2>
+        <span class="pill" id="stoolPill">오늘 0회</span>
+      </div>
+      <div class="stool-stepper">
+        <button class="icon-btn" id="stoolMinus" aria-label="배변 횟수 줄이기">−</button>
+        <div class="stool-num"><b id="stoolCount">0</b><span>회</span></div>
+        <button class="icon-btn" id="stoolPlus" aria-label="배변 횟수 늘리기">+</button>
+      </div>
+      <div class="tags stool-states" id="stoolStates"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>🌸 생리 주기</h2>
+        <button class="mini" id="cycleBtn">주기 설정</button>
+      </div>
+      <div class="cycle-box" id="cycleBox">
+        <div class="cycle-top"><b id="phaseName">기록 전</b><span id="phaseDay"></span></div>
+        <div class="cbar"><i id="cycleBar" style="width:0%"></i></div>
+        <div class="cycle-meta" id="cycleMeta">생리 시작일을 기록하면 지금 단계와 다음 예정일을 알려 드려요.</div>
+      </div>
+      <button class="btn wide" id="periodToggle">생리 시작 기록</button>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>🏃 운동</h2>
+        <span class="pill" id="exPill">오늘 0분</span>
+      </div>
+      <ul class="list" id="exList"></ul>
+      <div class="tag-label">종류</div>
+      <div class="tags" id="exTypes"></div>
+      <div class="tag-label">시간을 누르면 바로 기록돼요</div>
+      <div class="tags" id="exMinutes">
+        <button class="tag" data-min="10">10분</button>
+        <button class="tag" data-min="20">20분</button>
+        <button class="tag" data-min="30">30분</button>
+        <button class="tag" data-min="custom">직접입력</button>
+      </div>
+      <div class="btn-row hidden" id="exCustomRow" style="margin-top:8px">
+        <input type="number" id="exCustomMin" min="1" max="300" placeholder="분" style="flex:1;max-width:100px">
+        <button class="btn primary small" id="exCustomAdd">기록</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 플랜 ================= -->
+  <section class="view hidden" id="view-plan">
+    <div class="card status-card">
+      <div class="card-head"><h2>🔎 지금 상태</h2><span class="pill" id="planUpdated">자동 분석</span></div>
+      <div class="chips" id="statusChips"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>🎯 단기 플랜</h2><span class="pill">오늘 ~ 이번 주</span></div>
+      <ul class="plan-list" id="shortPlan"></ul>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>🌱 장기 플랜</h2><span class="pill">1 ~ 3개월</span></div>
+      <div id="longPlan"></div>
+    </div>
+
+    <button class="btn primary wide" id="copySummary">📋 나리에게 요약 복사</button>
+    <p class="note">복사한 내용을 나리에게 붙여넣으면 기록·검진 수치를 함께 보고 더 정밀하게 짜 드려요.</p>
+  </section>
+
+  <!-- ================= 검진·프로필 ================= -->
+  <section class="view hidden" id="view-check">
+    <div class="card">
+      <div class="card-head"><h2>👤 프로필</h2><span class="pill" id="agePill"></span></div>
+      <div class="grid2">
+        <div class="field"><label class="f" for="pName">이름</label><input type="text" id="pName" placeholder="이름"></div>
+        <div class="field"><label class="f" for="pBirth">생년월일</label><input type="date" id="pBirth"></div>
+        <div class="field"><label class="f" for="pHeight">키 (cm)</label><input type="number" id="pHeight" inputmode="decimal" placeholder="165"></div>
+        <div class="field"><label class="f" for="pWeight">체중 (kg)</label><input type="number" id="pWeight" inputmode="decimal" step="0.1" placeholder="58"></div>
+      </div>
+      <div class="bmi-row"><span>BMI</span><b id="bmiVal">–</b><span class="badge" id="bmiBadge">키·체중 입력</span></div>
+      <div class="field" style="margin-top:9px"><label class="f" for="pType">8체질</label><select id="pType"></select></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>🧾 건강검진</h2><span class="pill" id="checkPill">미입력</span></div>
+      <div class="field"><label class="f" for="cDate">검진일</label><input type="month" id="cDate"></div>
+      <p class="note" id="checkDateKo" style="padding:6px 0 0"></p>
+      <div class="grid2" id="checkGrid" style="margin-top:9px"></div>
+      <div class="field" style="margin-top:9px"><label class="f" for="cNote">기타 소견</label><textarea id="cNote" placeholder="예: 지질 검사 재검 권유"></textarea></div>
+      <p class="note" style="padding:8px 0 0">배지는 대한고혈압학회·질병관리청 참고 범위로 계산한 것으로, 진단이 아니에요.</p>
+    </div>
+
+    <div class="card" id="guideCard">
+      <div class="card-head"><h2>🌿 체질 가이드</h2><span class="pill" id="guidePill">토양체질</span></div>
+      <div id="guideBody"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>👪 가족력</h2><button class="mini" id="famAdd">+ 추가</button></div>
+      <ul class="list" id="famList"></ul>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>🏥 병원 이력</h2><button class="mini" id="hospAdd">+ 추가</button></div>
+      <ul class="list" id="hospList"></ul>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>⏰ 생활 패턴</h2></div>
+      <div class="grid2">
+        <div class="field"><label class="f" for="hWake">기상</label><input type="time" id="hWake"></div>
+        <div class="field"><label class="f" for="hSleep">취침</label><input type="time" id="hSleep"></div>
+        <div class="field"><label class="f" for="hWork">일·공부 시작</label><input type="time" id="hWork"></div>
+        <div class="field"><label class="f" for="hWorkEnd">일·공부 종료</label><input type="time" id="hWorkEnd"></div>
+        <div class="field"><label class="f" for="hBreakfast">아침</label><input type="time" id="hBreakfast"></div>
+        <div class="field"><label class="f" for="hLunch">점심</label><input type="time" id="hLunch"></div>
+        <div class="field"><label class="f" for="hDinner">저녁</label><input type="time" id="hDinner"></div>
+        <div class="field"><label class="f" for="hSnack">간식</label><input type="time" id="hSnack"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 기록·설정 ================= -->
+  <section class="view hidden" id="view-history">
+    <div class="card">
+      <div class="card-head"><h2>📊 최근 7일 추이</h2><span class="pill" id="waterAvgPill"></span></div>
+      <div class="seg" id="metricSeg">
+        <button class="on" data-metric="water">물 섭취</button>
+        <button data-metric="ex">운동 시간</button>
+      </div>
+      <div class="chart" id="waterChart"></div>
+      <div class="stat-grid" id="weekStats"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>🗓 최근 30일 기록</h2><span class="pill">진할수록 기록 많음</span></div>
+      <div class="heat" id="heat30"></div>
+      <p class="note" style="padding:8px 0 0">물·식단·운동·배변 중 하나라도 기록한 날이 색으로 표시돼요.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>🌸 생리 기록</h2></div>
+      <ul class="list" id="periodList"></ul>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>⚙️ 설정</h2></div>
+      <ul class="list">
+        <li class="item" style="align-items:center">
+          <div class="it-main"><div class="it-title">다크 모드</div><div class="it-sub">밤에 눈이 편한 어두운 화면</div></div>
+          <button class="btn small" id="themeToggleBtn">켜기</button>
+        </li>
+        <li class="item" style="align-items:center">
+          <div class="it-main"><div class="it-title">데이터 내보내기</div><div class="it-sub">JSON 파일로 저장 (기기 이전·백업용)</div></div>
+          <button class="btn small" id="exportBtn">내보내기</button>
+        </li>
+        <li class="item" style="align-items:center">
+          <div class="it-main"><div class="it-title">데이터 가져오기</div><div class="it-sub">내보낸 JSON 파일 불러오기</div></div>
+          <input type="file" accept="application/json,.json" id="importFile" class="hidden">
+          <button class="btn small" id="importBtn">가져오기</button>
+        </li>
+        <li class="item" style="align-items:center">
+          <div class="it-main"><div class="it-title">데이터 초기화</div><div class="it-sub">모든 기록을 지우고 처음 상태로</div></div>
+          <button class="btn small danger" id="resetBtn">초기화</button>
+        </li>
+      </ul>
+    </div>
+
+    <p class="note">기록은 서버가 아니라 이 기기 브라우저에만 저장돼요. 폰을 바꾸거나 브라우저 데이터를 지우면 사라지니, 가끔 JSON으로 내보내 두세요.</p>
+    <p class="note">이 앱은 생활 기록·참고용이고, 진단이나 처방을 대신하지 않아요. 몸에 이상이 느껴지면 진료받으세요.</p>
+  </section>
+
+  <nav class="tabbar">
+    <div class="tabbar-in">
+      <button class="tab on" data-tab="today">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 10v9h11v-9"/><path d="M10 19v-5h4v5"/></svg>
+        <span>오늘</span>
+      </button>
+      <button class="tab" data-tab="plan">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h9a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2z"/><path d="M8 3h5"/><path d="m9 12 2 2 4-4"/><path d="M9 17h6"/></svg>
+        <span>플랜</span>
+      </button>
+      <button class="tab" data-tab="check">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-2.4 2.6-3.6 4.9-3.6 7a3.6 3.6 0 0 0 7.2 0c0-2.1-1.2-4.4-3.6-7z"/><path d="M5 21a7 7 0 0 1 14 0"/></svg>
+        <span>검진·프로필</span>
+      </button>
+      <button class="tab" data-tab="history">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9"/><path d="M10 19V5"/><path d="M16 19v-7"/><path d="M22 19H2"/><path d="M20 19V13"/></svg>
+        <span>기록·설정</span>
+      </button>
+    </div>
+  </nav>
+</div>
+
+<div id="sheetHost"></div>
+<div class="toast" id="toast"></div>
+<script>
+/* ===== core: 상수 · 상태 · 유틸 ===== */
+const KEY = 'health-planner-v1';
+const DAY = 86400000;
+
+const TYPES = {
+  '토양체질': {
+    han: '土陽', key: 'pancreotonia',
+    organs: '췌장·위 최강 / 신장·방광 최약',
+    summary: '에너지가 사방으로 뻗는 체질. 위산이 강하고 열이 위로 몰려 홍조·역류가 잦아요. 시원한 성질의 채소와 돼지고기가 열을 내려 잘 맞고, 닭고기·인삼·매운 양념은 열을 올려요.',
+    good: ['돼지고기', '보리', '쌀', '배추·양배추·상추', '오이', '바다생선·조개류', '수박·메론', '포도'],
+    bad: ['닭·오리·염소고기', '인삼·홍삼', '생강·고추·카레 등 열성 양념', '사과·귤·망고', '현미·찹쌀', '과식'],
+    warnTags: ['매운음식', '열성음식', '카페인', '과식', '야식'],
+    care: '위산 과다·역류성 식도염, 저혈압 경향'
+  },
+  '토음체질': {
+    han: '土陰', key: 'gastrotonia',
+    organs: '췌장·위 최강 / 신장·방광 최약',
+    summary: '겉은 부드럽고 속은 단단한 완벽주의자. 위산은 세지만 위장이 예민해 자연스럽게 소식하게 돼요. 매운 음식이 8체질 중 가장 해롭고, 커피와 뿌리채소도 부담이에요.',
+    good: ['돼지고기', '소고기', '해산물', '잎채소'],
+    bad: ['고추·파·양파·마늘', '커피', '뿌리채소', '과식·과로'],
+    warnTags: ['매운음식', '카페인', '과식', '야식'],
+    care: '부신이 약해 알레르기·피부 반응이 예민, 간담도계 약함'
+  },
+  '목양체질': {
+    han: '木陽', key: 'hepatonia',
+    organs: '간·담 최강 / 폐·대장 최약',
+    summary: '포커페이스 뒤에 넉넉함을 숨긴 체질. 고기 소화가 탁월하고 땀을 흘리면 개운해져요. 반대로 잎채소·해산물이 장을 자극하고, 홍삼은 절대 금기예요.',
+    good: ['소고기', '닭·오리', '달걀노른자', '우유·치즈', '뿌리채소'],
+    bad: ['잎채소', '해산물', '등푸른 생선', '홍삼'],
+    warnTags: ['과식', '야식', '카페인'],
+    care: '고혈압·고혈당·고지혈 경향, 체중 증가 주의'
+  },
+  '목음체질': {
+    han: '木陰', key: 'cholecystonia',
+    organs: '간·담 최강 / 폐·대장 최약',
+    summary: '서구적 피지컬과 감성이 공존하는 체질. 고기·빵·치즈를 잘 먹지만 폐·대장이 약해 잘못 먹으면 바로 화장실로 가요. 목이 잘 쉬는 편이에요.',
+    good: ['소고기', '돼지고기', '닭고기', '뿌리채소'],
+    bad: ['해산물', '잎채소', '매운 음식', '홍삼'],
+    warnTags: ['매운음식', '야식', '과식'],
+    care: '폐·대장 약함, 장 반응이 빠름'
+  },
+  '금양체질': {
+    han: '金陽', key: 'pulmotonia',
+    organs: '폐·대장 최강 / 간·담 최약',
+    summary: '조용하지만 단단한 체질. 폐가 강하고 간·담이 약해 육류·밀가루에 민감하고 숙취가 심해요. 해산물과 잎채소, 흰쌀이 잘 맞아요.',
+    good: ['해산물 전반', '잎채소', '흰쌀'],
+    bad: ['육류 전반', '밀가루', '뿌리채소', '매운 음식', '사과·귤'],
+    warnTags: ['매운음식', '과식', '야식'],
+    care: '간 해독 기능 약함, 약물 부작용·숙취 심함, 수면 예민'
+  },
+  '금음체질': {
+    han: '金陰', key: 'colonotonia',
+    organs: '폐·대장 최강 / 간·담 최약',
+    summary: '카리스마가 무기인 리더형. 몸이 마르고 피부가 예민해요. 흰살 생선·조개류·시원한 잎채소가 잘 맞고 육류·뿌리채소·밀가루가 부담이에요.',
+    good: ['흰살 생선', '조개류', '배추·양배추·상추·오이'],
+    bad: ['육류 전반', '무·당근·고구마·마', '밀가루'],
+    warnTags: ['매운음식', '과식'],
+    care: '피부 알레르기·건조 트러블, 약물 부작용 주의'
+  },
+  '수양체질': {
+    han: '水陽', key: 'renotonia',
+    organs: '신장·방광 최강 / 췌장·위 최약',
+    summary: '느리지만 완벽한 체질. 몸이 차고 소화기가 약해 소식하게 돼요. 닭·오리고기와 인삼·생강 같은 따뜻한 음식이 대사를 도와요.',
+    good: ['닭·오리고기', '인삼·홍삼', '생강·계피·마늘'],
+    bad: ['돼지고기', '해산물', '찬 음식', '생채소 샐러드'],
+    warnTags: ['과식', '야식'],
+    care: '갑상선 대사 저하, 몸이 차고 소화가 느림'
+  },
+  '수음체질': {
+    han: '水陰', key: 'vesicotonia',
+    organs: '신장·방광 최강 / 췌장·위 최약',
+    summary: '배려의 천재, 관리의 달인. 몸이 차고 위·췌장이 약해 과식·야식에 바로 불편해져요. 닭·오리·소고기와 사과가 잘 맞고, 돼지고기·찬 음료가 해로워요.',
+    good: ['닭·오리', '소고기', '사과'],
+    bad: ['돼지고기', '찬 음료', '생채소 샐러드', '해산물'],
+    warnTags: ['과식', '야식'],
+    care: '갑상선 대사 저하, 위·췌장이 약함, 사우나 금기'
+  }
+};
+const TYPE_NAMES = Object.keys(TYPES);
+
+const MEAL_TAGS = ['한식', '단백질', '채소', '면·빵', '매운음식', '열성음식(닭 등)', '카페인', '과식', '야식'];
+const STOOL_STATES = ['쾌변', '보통', '변비', '묽음'];
+const EX_TYPES = ['걷기/산책', '스트레칭', '유산소', '근력'];
+const MEAL_TYPES = ['아침', '점심', '저녁', '간식', '야식'];
+
+const CHECK_FIELDS = [
+  { k: 'sys', label: '수축기', unit: 'mmHg', ph: '120' },
+  { k: 'dia', label: '이완기', unit: 'mmHg', ph: '80' },
+  { k: 'glucose', label: '공복혈당', unit: 'mg/dL', ph: '90' },
+  { k: 'tc', label: '총콜레스테롤', unit: 'mg/dL', ph: '190' },
+  { k: 'ldl', label: 'LDL', unit: 'mg/dL', ph: '120' },
+  { k: 'hdl', label: 'HDL', unit: 'mg/dL', ph: '55' },
+  { k: 'tg', label: '중성지방', unit: 'mg/dL', ph: '110' },
+  { k: 'ast', label: 'AST', unit: 'IU/L', ph: '24' },
+  { k: 'alt', label: 'ALT', unit: 'IU/L', ph: '22' },
+  { k: 'ggt', label: 'γ-GTP', unit: 'IU/L', ph: '20' },
+  { k: 'hb', label: '혈색소', unit: 'g/dL', ph: '13.5' },
+  { k: 'cr', label: '크레아티닌', unit: 'mg/dL', ph: '0.8' },
+  { k: 'egfr', label: 'eGFR', unit: 'mL/min', ph: '95' }
+];
+
+function defaults() {
+  return {
+    v: 1,
+    ui: { theme: 'light' },
+    profile: {
+      name: '김다영',
+      birth: '1994-03-31',
+      height: '169.0',
+      weight: '60.7',
+      type: '토양체질',
+      waterGoal: 1800,
+      cycle: { length: 28, period: 5 },
+      habits: {
+        wake: '07:00', sleep: '23:30',
+        work: '09:00', workEnd: '12:00',
+        breakfast: '08:00', lunch: '12:30', dinner: '19:00', snack: '15:00'
+      },
+      family: [],
+      hospital: [
+        { id: 'h1', date: '2026-11', place: '수피부과의원', note: '진료 및 저녁 약 복용' }
+      ]
+    },
+    // 2026-08-27 일반건강검진 결과통보서 기준 초기값
+    checkup: {
+      date: '2026-08',
+      sys: '97', dia: '53',
+      glucose: '104',
+      tc: '', ldl: '', hdl: '', tg: '',      // 이상지질혈증 비해당 → 빈칸 유지
+      ast: '19', alt: '19', ggt: '10',
+      hb: '12.8', cr: '0.9', egfr: '84',
+      note: '정상B(경계) · 공복혈당 104(공복혈당장애 의심, 6개월 간격 혈당 체크 권고) · 근력운동 및 신체활동 부족 · 혈압 97/53 저혈압 경향(일어설 때 어지럼 주의)'
+    },
+    days: {},
+    periods: [],
+    checks: {},
+    created: new Date().toISOString()
+  };
+}
+
+let state = load();
+
+function load() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (!raw) return defaults();
+    const s = JSON.parse(raw);
+    return migrate(s);
+  } catch (e) {
+    console.warn('불러오기 실패', e);
+    try { const raw = localStorage.getItem(KEY); if (raw) localStorage.setItem(KEY + '-backup', raw); } catch (e2) {}
+    return defaults();
+  }
+}
+
+function migrate(s) {
+  const d = defaults();
+  const out = Object.assign({}, d, s);
+  out.ui = Object.assign({}, d.ui, s.ui || {});
+  out.profile = Object.assign({}, d.profile, s.profile || {});
+  out.profile.cycle = Object.assign({}, d.profile.cycle, (s.profile || {}).cycle || {});
+  out.profile.habits = Object.assign({}, d.profile.habits, (s.profile || {}).habits || {});
+  out.profile.family = Array.isArray(out.profile.family) ? out.profile.family : [];
+  out.profile.hospital = Array.isArray(out.profile.hospital) ? out.profile.hospital : [];
+  out.checkup = Object.assign({}, d.checkup, s.checkup || {});
+  // 이전 버전에서 한 번도 입력하지 않은 빈 값은 새 기본값(2026-08 검진·키·체중)으로 채움
+  const ck = s.checkup || {};
+  const ckAllEmpty = Object.keys(d.checkup).every(k => k === 'date' ? !ck.date : (ck[k] == null || ck[k] === ''));
+  if (ckAllEmpty) out.checkup = Object.assign({}, d.checkup);
+  if (!out.profile.height) out.profile.height = d.profile.height;
+  if (!out.profile.weight) out.profile.weight = d.profile.weight;
+  out.days = s.days && typeof s.days === 'object' ? s.days : {};
+  out.periods = Array.isArray(s.periods) ? s.periods : [];
+  out.checks = s.checks && typeof s.checks === 'object' ? s.checks : {};
+  if (!TYPES[out.profile.type]) out.profile.type = '토양체질';
+  // 짐고일 체크 표시는 14일까지만 유지 (초기화 순서상 유틸 대신 직접 계산)
+  const t0 = new Date();
+  const k2 = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const cut = new Date(t0); cut.setDate(cut.getDate() - 14);
+  const cutKey = k2(cut);
+  Object.keys(out.checks).forEach(k => {
+    if (k.indexOf(':') > 0 && k[0] !== 'L') {
+      const dk = k.split(':')[0];
+      if (dk < cutKey) delete out.checks[k];
+    }
+  });
+  return out;
+}
+
+let saveTimer = null;
+function save(immediate) {
+  clearTimeout(saveTimer);
+  const run = () => {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(state));
+    } catch (e) {
+      if (String(e).indexOf('Quota') >= 0 || e.name === 'QuotaExceededError') {
+        toast('저장 공간이 부족해요. 사진을 줄이거나 내보낸 뒤 정리해 주세요.');
+      } else {
+        console.warn('저장 실패', e);
+      }
+    }
+  };
+  // 글자 입력도 즉시 저장 (앱을 바로 닫아도 잃지 않게)
+  run();
+}
+
+/* ---- utils ---- */
+const pad = n => String(n).padStart(2, '0');
+function dkey(d) { d = d || new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+function today() { return dkey(new Date()); }
+function parseKey(k) { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); }
+function addDays(k, n) { const d = parseKey(k); d.setDate(d.getDate() + n); return dkey(d); }
+function diffDays(a, b) { return Math.round((parseKey(b) - parseKey(a)) / DAY); }
+function uid() { return Math.random().toString(36).slice(2, 9); }
+function num(v) { const n = parseFloat(v); return isNaN(n) ? null : n; }
+function fmt(n) { return n == null || n === '' ? '–' : Number(n).toLocaleString('ko-KR'); }
+function lday(k) { const d = parseKey(k); const w = ['일', '월', '화', '수', '목', '금', '토'][d.getDay()]; return `${d.getMonth() + 1}월 ${d.getDate()}일 ${w}요일`; }
+function mday(k) { const d = parseKey(k); return `${d.getMonth() + 1}/${d.getDate()}`; }
+function nowHM() { const d = new Date(); return pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+function ageOf(birth) {
+  if (!birth) return null;
+  const b = parseKey(birth), t = new Date();
+  let a = t.getFullYear() - b.getFullYear();
+  const mb = (t.getMonth() - b.getMonth()) || (t.getDate() - b.getDate());
+  if (mb < 0) a--;
+  return a;
+}
+function hm2min(hm) { if (!hm) return null; const [h, m] = hm.split(':').map(Number); return h * 60 + m; }
+function sleepHours(wake, sleep) {
+  const w = hm2min(wake), s = hm2min(sleep);
+  if (w == null || s == null) return null;
+  let d = w - s;
+  if (d <= 0) d += 1440;
+  return Math.round((d / 60) * 10) / 10;
+}
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function dayData(k) {
+  k = k || today();
+  if (!state.days[k]) state.days[k] = { water: 0, meals: [], exercises: [], stool: { count: 0, state: '' } };
+  const d = state.days[k];
+  if (!Array.isArray(d.meals)) d.meals = [];
+  if (!Array.isArray(d.exercises)) d.exercises = [];
+  if (!d.stool || typeof d.stool !== 'object') d.stool = { count: 0, state: '' };
+  if (typeof d.water !== 'number') d.water = 0;
+  return d;
+}
+function dayPeek(k) { return state.days[k]; }
+
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove('show'), 2400);
+}
+
+/* ---- 생리 주기 ---- */
+function cycleInfo() {
+  const c = state.profile.cycle;
+  const len = Math.max(20, Math.min(45, Number(c.length) || 28));
+  const plen = Math.max(2, Math.min(10, Number(c.period) || 5));
+  const list = state.periods.slice().sort((a, b) => a.start < b.start ? -1 : 1);
+  if (!list.length) return { has: false, len, plen };
+  const last = list[list.length - 1];
+  const todayK = today();
+  const ongoing = !last.end;
+  let day = diffDays(last.start, todayK) + 1;
+  let next = addDays(last.start, len);
+  const late = diffDays(next, todayK); // > 0 이면 예정일이 지남
+
+  let phase, phaseIdx, lateDays = 0;
+  const ovu = len - 14;
+  if (ongoing || day <= plen) { phase = '생리기'; phaseIdx = 0; }
+  else if (late > 0) { phase = '생리 예정'; phaseIdx = 4; lateDays = late; }
+  else if (day < ovu - 1) { phase = '여포기'; phaseIdx = 1; }
+  else if (day <= ovu + 1) { phase = '배란기'; phaseIdx = 2; }
+  else { phase = '황체기'; phaseIdx = 3; }
+
+  // 평균 주기: 기록이 2회 이상이면 실제 간격 평균
+  let avg = len;
+  if (list.length >= 2) {
+    const gaps = [];
+    for (let i = 1; i < list.length; i++) gaps.push(diffDays(list[i - 1].start, list[i].start));
+    const ok = gaps.filter(g => g >= 18 && g <= 50);
+    if (ok.length) avg = Math.round(ok.reduce((a, b) => a + b, 0) / ok.length);
+  }
+  const daysToNext = diffDays(todayK, next);
+  return { has: true, phase, phaseIdx, day, len: avg, plen, next, daysToNext, ongoing, lateDays, lastStart: last.start };
+}
+
+/* ---- 체중·BMI ---- */
+function bmi() {
+  const h = num(state.profile.height), w = num(state.profile.weight);
+  if (!h || !w) return null;
+  return Math.round((w / Math.pow(h / 100, 2)) * 10) / 10;
+}
+
+/* ---- 검진 판정 ---- */
+function classify(k, v) {
+  v = num(v);
+  if (v == null) return null;
+  switch (k) {
+    case 'bmi': return v < 18.5 ? 'warn' : v < 23 ? 'good' : v < 25 ? 'warn' : 'high';
+    case 'glucose': return v < 100 ? 'good' : v < 126 ? 'warn' : 'high';
+    case 'tc': return v < 200 ? 'good' : v < 240 ? 'warn' : 'high';
+    case 'ldl': return v < 130 ? 'good' : v < 160 ? 'warn' : 'high';
+    case 'hdl': return v >= 50 ? 'good' : v >= 40 ? 'warn' : 'high';
+    case 'tg': return v < 150 ? 'good' : v < 200 ? 'warn' : 'high';
+    case 'ast': case 'alt': return v <= 40 ? 'good' : v <= 50 ? 'warn' : 'high';
+    case 'ggt': return v <= 35 ? 'good' : v <= 63 ? 'warn' : 'high';
+    case 'hb': return v >= 12 ? 'good' : v >= 10 ? 'warn' : 'high';
+    case 'cr': return v >= 0.5 && v <= 1.1 ? 'good' : v < 1.4 ? 'warn' : 'high';
+    case 'egfr': return v >= 60 ? 'good' : v >= 45 ? 'warn' : 'high';
+  }
+  return null;
+}
+const LBL = { good: '정상', warn: '주의', high: '관리필요' };
+function bpClass() {
+  const s = num(state.checkup.sys), d = num(state.checkup.dia);
+  if (s == null && d == null) return null;
+  if ((s != null && s >= 140) || (d != null && d >= 90)) return 'high';
+  if ((s != null && s >= 130) || (d != null && d >= 85)) return 'high';
+  if ((s != null && s >= 120) || (d != null && d >= 80)) return 'warn';
+  return 'good';
+}
+function checkRows() {
+  const rows = [];
+  const c = state.checkup;
+  if (c.sys || c.dia) rows.push({ k: 'bp', label: '혈압', value: `${c.sys || '–'}/${c.dia || '–'}`, unit: 'mmHg', cls: bpClass(), target: '120/80 미만' });
+  const meta = {
+    glucose: { label: '공복혈당', unit: 'mg/dL', target: '100 미만' },
+    tc: { label: '총콜레스테롤', unit: 'mg/dL', target: '200 미만' },
+    ldl: { label: 'LDL', unit: 'mg/dL', target: '130 미만' },
+    hdl: { label: 'HDL', unit: 'mg/dL', target: '60 이상' },
+    tg: { label: '중성지방', unit: 'mg/dL', target: '150 미만' },
+    ast: { label: 'AST', unit: 'IU/L', target: '40 이하' },
+    alt: { label: 'ALT', unit: 'IU/L', target: '40 이하' },
+    ggt: { label: 'γ-GTP', unit: 'IU/L', target: '35 이하' },
+    hb: { label: '혈색소', unit: 'g/dL', target: '12 이상' },
+    cr: { label: '크레아티닌', unit: 'mg/dL', target: '0.5~1.1' },
+    egfr: { label: 'eGFR', unit: 'mL/min', target: '60 이상' }
+  };
+  Object.keys(meta).forEach(k => {
+    const v = num(c[k]);
+    if (v == null) return;
+    rows.push({ k, label: meta[k].label, value: fmt(v), unit: meta[k].unit, cls: classify(k, v), target: meta[k].target });
+  });
+  const b = bmi();
+  if (b != null) rows.unshift({ k: 'bmi', label: 'BMI', value: b, unit: 'kg/m²', cls: classify('bmi', b), target: '18.5~22.9' });
+  return rows;
+}
+
+/* ===== 오늘 탭 ===== */
+let exSel = EX_TYPES[0];
+let mealTagSel = new Set();
+let mealPhotoData = null;
+
+function greeting() {
+  const h = new Date().getHours();
+  if (h < 5) return '늦은 밤이에요, 무리하지 마세요';
+  if (h < 11) return '좋은 아침이에요';
+  if (h < 17) return '오늘 하루 잘 보내고 있죠?';
+  if (h < 22) return '저녁 잘 보내고 있어요?';
+  return '오늘 마무리 잘 해 봐요';
+}
+
+function renderToday() {
+  const k = today();
+  const d = dayData(k);
+  const p = state.profile;
+  const goal = Math.max(200, Number(p.waterGoal) || 1800);
+  const water = Math.max(0, d.water || 0);
+  const pct = Math.min(100, Math.round(water / goal * 100));
+
+  document.getElementById('todayDate').textContent = lday(k);
+  const ci = cycleInfo();
+  let msg = greeting();
+  if (ci.has && ci.ongoing) msg = '생리 중이에요, 따뜻하게';
+  else if (ci.has && ci.phase === '배란기') msg = '배란기예요, 컨디션 좋은 때';
+  else if (ci.has && ci.phase === '생리 예정') msg = '생리 예정일이 지났어요';
+  document.getElementById('todayMsg').textContent = msg;
+
+  const sub = [];
+  if (ci.has) sub.push(`${ci.phase} ${ci.day}일차`);
+  if (ci.has) sub.push(ci.daysToNext === 0 ? '오늘이 예정일' : ci.daysToNext > 0 ? `다음 생리 ${ci.daysToNext}일 전` : '예정일이 지났어요');
+  document.getElementById('todaySub').textContent = sub.join(' · ') || '기록이 쌓이면 오늘 상태를 한눈에 보여 드려요';
+
+  // chips
+  const chips = [];
+  chips.push({ cls: pct >= 100 ? 'good' : pct >= 50 ? '' : 'warn', text: `물 ${pct}%` });
+  const sh = sleepHours(p.habits.wake, p.habits.sleep);
+  if (sh) chips.push({ cls: sh >= 7 ? 'good' : sh >= 6 ? '' : 'warn', text: `수면 ${sh}시간` });
+  const exMin = (d.exercises || []).reduce((a, e) => a + (Number(e.min) || 0), 0);
+  chips.push({ cls: exMin >= 30 ? 'good' : '', text: `운동 ${exMin}분` });
+  if (d.stool && d.stool.count) chips.push({ cls: d.stool.state === '변비' ? 'warn' : 'good', text: `배변 ${d.stool.count}회 ${d.stool.state || ''}`.trim() });
+  const mealsN = (d.meals || []).length;
+  if (mealsN) chips.push({ cls: '', text: `식사 ${mealsN}끼 기록` });
+  document.getElementById('todayChips').innerHTML = chips.map(c => `<span class="chip ${c.cls}">${esc(c.text)}</span>`).join('');
+
+  // water
+  document.getElementById('waterNow').textContent = fmt(water);
+  document.getElementById('waterGoalLabel').textContent = fmt(goal);
+  document.getElementById('waterPct').textContent = pct + '%';
+  const C = 2 * Math.PI * 34;
+  const ring = document.getElementById('waterRing');
+  ring.setAttribute('stroke-dasharray', C.toFixed(1));
+  ring.setAttribute('stroke-dashoffset', (C * (1 - pct / 100)).toFixed(1));
+  const left = goal - water;
+  document.getElementById('waterHint').textContent =
+    water === 0 ? '물 한 잔으로 시작해 볼까요?' :
+    left > 0 ? `${fmt(left)}ml 더 마시면 오늘 목표 달성` :
+    water >= goal ? '오늘 물 목표 달성! 👏' : '';
+  document.getElementById('waterRingSub').textContent = pct >= 100 ? '달성' : '목표';
+
+  // meals
+  const ml = document.getElementById('mealList');
+  const meals = (d.meals || []).slice().sort((a, b) => (a.time || '').localeCompare(b.time || ''));
+  ml.innerHTML = meals.length ? meals.map(m => `
+    <li class="item" data-meal="${m.id}">
+      ${m.photo ? `<img class="thumb" src="${m.photo}" alt="식단 사진">` : ''}
+      <div class="it-main">
+        <div class="it-top">
+          <span class="it-time">${esc(m.time || '')}</span>
+          <span class="badge">${esc(m.type || '')}</span>
+          <span class="it-title">${esc(m.menu || '메뉴 없음')}</span>
+        </div>
+        ${(m.tags && m.tags.length) ? `<div class="it-sub">${m.tags.map(esc).join(' · ')}</div>` : ''}
+      </div>
+      <button class="del" data-del-meal="${m.id}" aria-label="식단 삭제">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </li>`).join('') : '<li class="empty">아직 기록이 없어요. 오른쪽 <b>+ 기록</b>을 눌러 보세요.</li>';
+
+  // stool
+  document.getElementById('stoolCount').textContent = d.stool.count ? String(d.stool.count) : '0';
+  document.getElementById('stoolPill').textContent = `오늘 ${d.stool.count || 0}회${d.stool.state ? ' · ' + d.stool.state : ''}`;
+  document.getElementById('stoolStates').innerHTML = STOOL_STATES.map(s =>
+    `<button class="tag ${d.stool.state === s ? 'on' : ''}" data-stool="${s}">${s}</button>`).join('');
+
+  // cycle
+  renderCycle(ci);
+
+  // exercises
+  const exs = d.exercises || [];
+  document.getElementById('exPill').textContent = `오늘 ${exMin}분`;
+  document.getElementById('exList').innerHTML = exs.length ? exs.map(e => `
+    <li class="item">
+      <div class="it-main">
+        <div class="it-top"><span class="it-title">${esc(e.type)}</span><span class="badge good">${e.min}분</span></div>
+      </div>
+      <button class="del" data-del-ex="${e.id}" aria-label="운동 삭제">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </li>`).join('') : '<li class="empty">가볍게 10분이라도 좋아요.</li>';
+  document.getElementById('exTypes').innerHTML = EX_TYPES.map(t =>
+    `<button class="tag ${exSel === t ? 'on' : ''}" data-extype="${esc(t)}">${esc(t)}</button>`).join('');
+}
+
+function renderCycle(ci) {
+  const name = document.getElementById('phaseName');
+  const dayEl = document.getElementById('phaseDay');
+  const meta = document.getElementById('cycleMeta');
+  const bar = document.getElementById('cycleBar');
+  const tog = document.getElementById('periodToggle');
+  if (!ci.has) {
+    name.textContent = '기록 전';
+    dayEl.textContent = `평균 ${state.profile.cycle.length}일 주기`;
+    bar.style.width = '0%';
+    meta.textContent = '생리 시작일을 기록하면 지금 단계와 다음 예정일을 알려 드려요.';
+    tog.textContent = '생리 시작 기록';
+    tog.classList.remove('ghost');
+    return;
+  }
+  name.textContent = ci.phase;
+  dayEl.textContent = ci.lateDays ? `${ci.lateDays}일 지남` : `${ci.day}일차`;
+  const w = Math.max(4, Math.min(100, Math.round(ci.day / ci.len * 100)));
+  bar.style.width = w + '%';
+  const nextTxt = `다음 예정 ${lday(ci.next).replace('요일', '')}`;
+  meta.innerHTML = ci.ongoing
+    ? `${nextTxt} · 평균 주기 ${ci.len}일 · 생리 ${ci.day}일째`
+    : ci.lateDays
+      ? `예정일이 ${ci.lateDays}일 지났어요 · 생리 시작을 기록하면 주기가 다시 맞춰져요`
+      : `${nextTxt} (${ci.daysToNext > 0 ? ci.daysToNext + '일 후' : '오늘'}) · 평균 주기 ${ci.len}일`;
+  tog.textContent = ci.ongoing ? '생리 종료 기록' : '생리 시작 기록';
+  if (ci.ongoing) tog.classList.add('ghost'); else tog.classList.remove('ghost');
+}
+
+/* --- 물 --- */
+function addWater(n) {
+  const d = dayData();
+  d.water = Math.max(0, (d.water || 0) + n);
+  save(); renderToday();
+}
+document.querySelectorAll('[data-water]').forEach(b => b.addEventListener('click', () => addWater(Number(b.dataset.water))));
+document.getElementById('waterUndo').addEventListener('click', () => addWater(-200));
+
+document.getElementById('waterGoalBtn').addEventListener('click', () => {
+  openSheet(`<h3>물 목표 설정</h3>
+    <div class="field"><label class="f">하루 목표 (ml)</label>
+      <input type="number" id="sheetGoal" min="500" max="5000" step="100" value="${Number(state.profile.waterGoal) || 1800}">
+    </div>
+    <div class="btn-row"><button class="btn ghost" data-close>취소</button><button class="btn primary" id="sheetGoalSave">저장</button></div>`, () => {
+    document.getElementById('sheetGoalSave').addEventListener('click', () => {
+      const v = Math.max(500, Math.min(5000, Number(document.getElementById('sheetGoal').value) || 1800));
+      state.profile.waterGoal = v; save(true); closeSheet(); renderToday(); toast('목표를 ' + fmt(v) + 'ml로 바꿨어요');
+    });
+  });
+});
+
+/* --- 식단 --- */
+document.getElementById('mealTags').innerHTML = MEAL_TAGS.map(t => `<button type="button" class="tag" data-mtag="${esc(t)}">${esc(t)}</button>`).join('');
+document.getElementById('mealTags').addEventListener('click', e => {
+  const b = e.target.closest('[data-mtag]'); if (!b) return;
+  const t = b.dataset.mtag;
+  if (mealTagSel.has(t)) { mealTagSel.delete(t); b.classList.remove('on'); }
+  else { mealTagSel.add(t); b.classList.add('on'); }
+  if (t === '야식') { const y = document.getElementById('mealType'); if (y) y.value = '야식'; }
+});
+
+document.getElementById('mealFormBtn').addEventListener('click', () => {
+  const f = document.getElementById('mealForm');
+  f.classList.toggle('hidden');
+  if (!f.classList.contains('hidden')) {
+    document.getElementById('mealTime').value = nowHM();
+    document.getElementById('mealType').value = guessMealType();
+    document.getElementById('mealMenu').focus();
+  }
+});
+document.getElementById('mealCancel').addEventListener('click', () => {
+  document.getElementById('mealForm').classList.add('hidden');
+});
+function guessMealType() {
+  const h = new Date().getHours();
+  if (h < 4) return '야식';
+  if (h < 10) return '아침';
+  if (h < 15) return '점심';
+  if (h < 21) return '저녁';
+  return '야식';
+}
+
+document.getElementById('mealPhotoBtn').addEventListener('click', () => document.getElementById('mealPhoto').click());
+document.getElementById('mealPhoto').addEventListener('change', async e => {
+  const f = e.target.files && e.target.files[0];
+  if (!f) return;
+  try {
+    mealPhotoData = await shrinkImage(f);
+    const img = document.getElementById('mealPhotoPrev');
+    img.src = mealPhotoData; img.classList.remove('hidden');
+    document.getElementById('mealPhotoClear').classList.remove('hidden');
+  } catch (err) {
+    toast('사진을 불러오지 못했어요');
+  }
+});
+document.getElementById('mealPhotoClear').addEventListener('click', () => {
+  mealPhotoData = null;
+  document.getElementById('mealPhotoPrev').classList.add('hidden');
+  document.getElementById('mealPhotoPrev').removeAttribute('src');
+  document.getElementById('mealPhotoClear').classList.add('hidden');
+  document.getElementById('mealPhoto').value = '';
+});
+
+function shrinkImage(file) {
+  return new Promise((res, rej) => {
+    const fr = new FileReader();
+    fr.onerror = rej;
+    fr.onload = () => {
+      const img = new Image();
+      img.onerror = rej;
+      img.onload = () => {
+        const max = 720;
+        let w = img.width, h = img.height;
+        const s = Math.min(1, max / Math.max(w, h));
+        w = Math.round(w * s); h = Math.round(h * s);
+        const cv = document.createElement('canvas');
+        cv.width = w; cv.height = h;
+        const ctx = cv.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        res(cv.toDataURL('image/jpeg', 0.72));
+      };
+      img.src = fr.result;
+    };
+    fr.readAsDataURL(file);
+  });
+}
+
+document.getElementById('mealForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const menu = document.getElementById('mealMenu').value.trim();
+  const time = document.getElementById('mealTime').value || nowHM();
+  const type = document.getElementById('mealType').value;
+  if (!menu && !mealPhotoData && !mealTagSel.size) { toast('메뉴나 태그를 하나 넣어 주세요'); return; }
+  const d = dayData();
+  d.meals.push({ id: uid(), time, type, menu, tags: [...mealTagSel], photo: mealPhotoData || null });
+  if (mealTagSel.has('야식')) { /* 야식 태그는 그대로 기록 */ }
+  save(); renderToday(); renderPlan();
+  e.target.reset();
+  document.getElementById('mealTime').value = nowHM();
+  document.getElementById('mealType').value = guessMealType();
+  mealTagSel.clear(); mealPhotoData = null;
+  document.querySelectorAll('#mealTags .tag').forEach(b => b.classList.remove('on'));
+  document.getElementById('mealPhotoPrev').classList.add('hidden');
+  document.getElementById('mealPhotoClear').classList.add('hidden');
+  document.getElementById('mealForm').classList.add('hidden');
+  toast('식단을 기록했어요');
+});
+
+document.getElementById('mealList').addEventListener('click', e => {
+  const b = e.target.closest('[data-del-meal]'); if (!b) return;
+  const d = dayData();
+  d.meals = d.meals.filter(m => m.id !== b.dataset.delMeal);
+  save(); renderToday(); renderPlan();
+});
+
+/* --- 배변 --- */
+document.getElementById('stoolPlus').addEventListener('click', () => {
+  const d = dayData(); d.stool.count = Math.min(9, (d.stool.count || 0) + 1);
+  if (!d.stool.state) d.stool.state = '보통';
+  save(); renderToday();
+});
+document.getElementById('stoolMinus').addEventListener('click', () => {
+  const d = dayData(); d.stool.count = Math.max(0, (d.stool.count || 0) - 1);
+  save(); renderToday();
+});
+document.getElementById('stoolStates').addEventListener('click', e => {
+  const b = e.target.closest('[data-stool]'); if (!b) return;
+  const d = dayData();
+  d.stool.state = d.stool.state === b.dataset.stool ? '' : b.dataset.stool;
+  if (d.stool.state && !d.stool.count) d.stool.count = 1;
+  save(); renderToday();
+});
+
+/* --- 생리 --- */
+document.getElementById('periodToggle').addEventListener('click', () => {
+  const ci = cycleInfo();
+  const k = today();
+  if (ci.has && ci.ongoing) {
+    const last = state.periods.slice().sort((a, b) => a.start < b.start ? -1 : 1).pop();
+    last.end = k;
+    save(); renderToday(); renderPlan(); toast('생리 종료를 기록했어요');
+  } else {
+    state.periods.push({ id: uid(), start: k, end: '' });
+    save(); renderToday(); renderPlan(); toast('생리 시작을 기록했어요');
+  }
+});
+
+document.getElementById('cycleBtn').addEventListener('click', () => {
+  const c = state.profile.cycle;
+  openSheet(`<h3>생리 주기 설정</h3>
+    <div class="grid2">
+      <div class="field"><label class="f">평균 주기 (일)</label><input type="number" id="sheetCycleLen" min="20" max="45" value="${Number(c.length) || 28}"></div>
+      <div class="field"><label class="f">생리 기간 (일)</label><input type="number" id="sheetCyclePeriod" min="2" max="10" value="${Number(c.period) || 5}"></div>
+    </div>
+    <p class="note" style="padding:10px 0 0">기록이 2회 이상 쌓이면 실제 간격으로 자동 계산해요.</p>
+    <div class="btn-row"><button class="btn ghost" data-close>취소</button><button class="btn primary" id="sheetCycleSave">저장</button></div>`, () => {
+    document.getElementById('sheetCycleSave').addEventListener('click', () => {
+      state.profile.cycle.length = Math.max(20, Math.min(45, Number(document.getElementById('sheetCycleLen').value) || 28));
+      state.profile.cycle.period = Math.max(2, Math.min(10, Number(document.getElementById('sheetCyclePeriod').value) || 5));
+      save(true); closeSheet(); renderToday(); renderPlan(); toast('주기를 저장했어요');
+    });
+  });
+});
+
+/* --- 운동 --- */
+document.getElementById('exTypes').addEventListener('click', e => {
+  const b = e.target.closest('[data-extype]'); if (!b) return;
+  exSel = b.dataset.extype; renderToday();
+});
+document.getElementById('exMinutes').addEventListener('click', e => {
+  const b = e.target.closest('[data-min]'); if (!b) return;
+  if (b.dataset.min === 'custom') {
+    document.getElementById('exCustomRow').classList.toggle('hidden');
+    return;
+  }
+  addExercise(Number(b.dataset.min));
+});
+document.getElementById('exCustomAdd').addEventListener('click', () => {
+  const v = Number(document.getElementById('exCustomMin').value);
+  if (!v || v < 1) { toast('시간을 입력해 주세요'); return; }
+  addExercise(Math.min(300, Math.round(v)));
+  document.getElementById('exCustomMin').value = '';
+  document.getElementById('exCustomRow').classList.add('hidden');
+});
+function addExercise(min) {
+  const d = dayData();
+  d.exercises.push({ id: uid(), type: exSel, min });
+  save(); renderToday(); renderPlan();
+  toast(`${exSel} ${min}분 기록`);
+}
+document.getElementById('exList').addEventListener('click', e => {
+  const b = e.target.closest('[data-del-ex]'); if (!b) return;
+  const d = dayData();
+  d.exercises = d.exercises.filter(x => x.id !== b.dataset.delEx);
+  save(); renderToday(); renderPlan();
+});
+
+/* ===== 플랜 탭: 규칙 기반 분석 ===== */
+function windowDays(n) {
+  const out = [];
+  for (let i = n - 1; i >= 0; i--) out.push(addDays(today(), -i));
+  return out;
+}
+
+function stats(n) {
+  n = n || 7;
+  const keys = windowDays(n);
+  const goal = Math.max(200, Number(state.profile.waterGoal) || 1800);
+  const s = { n, keys, waterSum: 0, waterDays: 0, achieved: 0, meals: 0, tags: {}, stool: 0, constip: 0, exMin: 0, exBy: {}, recordDays: 0, lateMeals: 0 };
+  keys.forEach(k => {
+    const d = state.days[k];
+    if (!d) return;
+    let rec = false;
+    if (d.water > 0) { s.waterSum += d.water; s.waterDays++; rec = true; if (d.water >= goal) s.achieved++; }
+    if (Array.isArray(d.meals) && d.meals.length) {
+      s.meals += d.meals.length; rec = true;
+      d.meals.forEach(m => {
+        (m.tags || []).forEach(t => s.tags[t] = (s.tags[t] || 0) + 1);
+        if (m.type === '야식') s.lateMeals++;
+      });
+    }
+    if (d.stool && d.stool.count) {
+      s.stool += d.stool.count; rec = true;
+      if (d.stool.state === '변비') s.constip++;
+      if (d.stool.state === '묽음') s.loose = (s.loose || 0) + 1;
+    }
+    if (Array.isArray(d.exercises) && d.exercises.length) {
+      d.exercises.forEach(e => { s.exMin += Number(e.min) || 0; s.exBy[e.type] = (s.exBy[e.type] || 0) + (Number(e.min) || 0); });
+      rec = true;
+    }
+    if (rec) s.recordDays++;
+  });
+  s.waterAvg = s.waterDays ? Math.round(s.waterSum / s.waterDays) : 0;
+  return s;
+}
+
+function typeInfo() { return TYPES[state.profile.type] || TYPES['토양체질']; }
+
+function shortPlan() {
+  const k = today();
+  const d = dayData(k);
+  const p = state.profile;
+  const t = typeInfo();
+  const goal = Math.max(200, Number(p.waterGoal) || 1800);
+  const s = stats(7);
+  const ci = cycleInfo();
+  const sh = sleepHours(p.habits.wake, p.habits.sleep);
+  const items = [];
+  const push = (id, title, why, tone) => items.push({ id, title, why, tone: tone || '' });
+
+  // 0) 검진 소견에서 나온 우선 항목 (2026-08 검진 · 공복혈당 104 · 근력운동 부족)
+  const ck = state.checkup;
+  const gl = num(ck.glucose);
+  if (gl != null && gl >= 100) {
+    push('glucose', `공복혈당 ${fmt(gl)} → 100 미만`, `검진 공복혈당 ${fmt(gl)}mg/dL(공복혈당장애 의심) · 단 음료·흰쌀밥을 줄이고 식후 10분 걷기부터`, 'warn');
+  }
+  const activityWhy = (ck.note && ck.note.indexOf('근력') >= 0)
+    ? `검진 소견 · 근력운동 및 신체활동 부족${s.exMin ? ` (최근 7일 ${s.exMin}분)` : ''}`
+    : `최근 7일 운동 ${s.exMin}분 · 목표 150분`;
+  push('activity', s.exMin >= 150 ? '지금 운동 페이스 유지 + 근력운동 주 2회' : '근력운동 20분 + 식후 10분 걷기', activityWhy);
+
+  // 1) 물
+  if ((d.water || 0) < goal * 0.6) {
+    push('water', `물 ${fmt(goal - (d.water || 0))}ml 더 마시기`, `오늘 ${fmt(d.water || 0)}ml / 목표 ${fmt(goal)}ml · 한 번에 200ml씩`, 'water');
+  } else if ((d.water || 0) < goal) {
+    push('water', `물 ${fmt(goal - (d.water || 0))}ml만 더 채우기`, `오늘 목표까지 조금 남았어요`, 'water');
+  }
+
+  // 2) 생리 단계
+  if (ci.has) {
+    if (ci.phase === '생리기') push('phase', '따뜻한 물·철분 챙기기', `생리 ${ci.day}일차 · 찬 음료 대신 따뜻한 차, 시금치·콩·달걀`, 'phase');
+    else if (ci.phase === '여포기') push('phase', '근력 운동 20분 도전', '여포기는 몸이 가장 잘 받는 시기예요', 'phase');
+    else if (ci.phase === '배란기') push('phase', '유산소 30분 + 단백질 챙기기', `배란기 · 다음 생리까지 ${ci.daysToNext}일`, 'phase');
+    else if (ci.phase === '황체기') push('phase', '단 음식·나트륨 줄이기', `황체기 · 붓기와 식욕이 늘기 쉬운 때`, 'phase');
+    else if (ci.phase === '생리 예정') push('phase', '생리 시작 기록 남기기', `예정일이 ${ci.lateDays}일 지났어요 · 스트레스·수면이 늦어지게 할 수 있어요`, 'phase');
+  }
+
+  // 3) 체질 주의 음식
+  const warnTags = t.warnTags || [];
+  const counts = [];
+  warnTags.forEach(tag => {
+    const c = s.tags[tag] || 0;
+    if (tag === '야식') { const c2 = c + s.lateMeals; if (c2 >= 2) counts.push(['야식', c2]); }
+    else if (c >= 2) counts.push([tag, c]);
+  });
+  if (counts.length) {
+    const [tag, c] = counts.sort((a, b) => b[1] - a[1])[0];
+    if (tag === '매운음식') push('spicy', '매운 음식은 이번 주 1번까지만', `최근 7일 매운 음식 ${c}회 · ${state.profile.type}에 열을 올리는 음식이에요`);
+    else if (tag === '카페인') push('caffeine', '카페인은 오후 2시에 끊기', `최근 7일 카페인 ${c}회 · 잠들기 8시간 전이면 수면에 영향`);
+    else if (tag === '야식') push('latenight', '야식은 주 1회로 줄이기', `최근 7일 야식 ${c}회 · 자기 3시간 전엔 위를 비워 두기`);
+    else if (tag === '과식') push('overeat', '과식 줄이기 — 한 공기 반부터', `최근 7일 과식 ${c}회 · ${state.profile.type}은 흡수가 좋아 체중으로 이어져요`);
+    else if (tag === '열성음식') push('heat', '닭고기 대신 돼지고기·생선', `최근 7일 열성 음식 ${c}회 · ${t.good.slice(0, 3).join('·')}이 잘 맞아요`);
+  } else if (t.good.length) {
+    push('goodfood', `${t.good[0]}·${t.good[1] || t.good[0]} 챙겨 먹기`, `${state.profile.type}에 이로운 음식이에요`);
+  }
+
+  // 4) 배변
+  if (s.constip >= 2) push('stool', '아침 공복 물 한 컵 + 채소 반찬', `최근 7일 변비 ${s.constip}일 · 물과 식이섬유가 먼저예요`);
+  else if (s.stool === 0 && s.recordDays >= 2) push('stool', '배변 기록 남겨 보기', '7일 기록이 비어 있어요 · 상태를 알아야 플랜이 맞아요');
+
+  // 5) 수면
+  if (sh && sh < 7) push('sleep', `취침 30분 앞당기기 (${p.habits.sleep} → ${shiftHM(p.habits.sleep, -30)})`, `지금 수면 ${sh}시간 · 7시간을 채우면 회복이 달라져요`);
+  else if (sh) push('sleep', `수면 리듬 유지 (${p.habits.sleep} → ${p.habits.wake})`, `지금 ${sh}시간 잘 자고 있어요 · 주말에도 비슷하게`);
+
+  // 5-1) 최근 병원 진료
+  const nowYm = today().slice(0, 7);
+  const lastYm = addDays(today().slice(0, 7) + '-01', -1).slice(0, 7);
+  const recentHosp = p.hospital.filter(h => h.date === nowYm || h.date === lastYm)
+    .sort((a, b) => (b.date || '').localeCompare(a.date || ''))[0];
+  if (recentHosp) push('hosp', `${recentHosp.place} 처방 약 복용·경과 확인`, `${recentHosp.date} ${recentHosp.note || '진료'} · 증상이 좋아졌는지 이번 주에 살펴보기`);
+
+  // 6) 운동 (부족하면 한 번 더 짚기)
+  if (s.exMin < 30) push('exercise', '이번 주 30분 걷기 3회', `최근 7일 운동 ${s.exMin}분 · 목표 150분`);
+
+  const base = [
+    { id: 'base1', title: '자기 전 스트레칭 10분', why: '잠들기 전 몸을 풀면 수면 질이 올라가요' },
+    { id: 'base2', title: '식후 10분 걷기', why: '식후 혈당과 소화에 도움이 돼요' },
+    { id: 'base3', title: '오늘 물 목표 채우기', why: `목표 ${fmt(goal)}ml` }
+  ];
+  let out = items.slice(0, 6);
+  let i = 0;
+  while (out.length < 3 && i < base.length) {
+    if (!out.some(x => x.id === base[i].id)) out.push(base[i]);
+    i++;
+  }
+  return out.slice(0, 6);
+}
+
+function shiftHM(hm, delta) {
+  const m = hm2min(hm); if (m == null) return hm;
+  let v = (m + delta + 1440) % 1440;
+  return pad(Math.floor(v / 60)) + ':' + pad(v % 60);
+}
+
+function longPlan() {
+  const t = typeInfo();
+  const p = state.profile;
+  const s = stats(7);
+  const sh = sleepHours(p.habits.wake, p.habits.sleep);
+  const sections = [];
+
+  // 1) 검진 목표
+  const rows = checkRows().filter(r => r.cls === 'warn' || r.cls === 'high')
+    .sort((a, b) => (a.cls === 'high' ? 0 : 1) - (b.cls === 'high' ? 0 : 1));
+  const checkItems = [];
+  if (rows.length) {
+    rows.slice(0, 5).forEach(r => {
+      const recheck = r.k === 'glucose'
+        ? `6개월 간격 재검(${monthKoAfter(state.checkup.date, 6)})`
+        : '3개월 뒤 재검으로 확인';
+      checkItems.push({
+        id: 'ck_' + r.k,
+        title: `${r.label} ${r.value} → ${r.target}`,
+        why: `${r.cls === 'high' ? '관리필요' : '주의'} · ${recheck}`
+      });
+    });
+    if (rows.length > 5) checkItems.push({ id: 'ck_rest', title: `나머지 ${rows.length - 5}항목도 재검에서 함께 확인`, why: '한 번에 묶어서 추적하면 놓치지 않아요' });
+    if (p.family.length) checkItems.push({
+      id: 'ck_fam',
+      title: `가족력(${p.family.map(f => f.name).slice(0, 2).join(', ')}) 관련 항목은 더 촘촘히`, 
+      why: '가족력이 있는 질환은 6개월 간격으로 보는 편이 안전해요'
+    });
+  } else if (Object.keys(state.checkup).some(k => k !== 'date' && k !== 'note' && state.checkup[k] !== '')) {
+    checkItems.push({ id: 'ck_keep', title: '모든 항목 정상 범위 유지', why: '지금 수치를 1년 뒤에도 그대로 지키기' });
+  } else {
+    checkItems.push({ id: 'ck_input', title: '건강검진 수치 입력하기', why: '검진표 숫자를 넣으면 항목별 목표가 자동으로 생겨요' });
+  }
+  sections.push({ title: '검진 수치 목표', items: checkItems });
+
+  // 2) 체질 식단
+  sections.push({
+    title: `${p.type} 식단 원칙`,
+    items: [
+      { id: 'diet_good', title: `이로운 음식 매일 1가지: ${t.good.slice(0, 4).join(', ')}`, why: '몸에 맞는 음식이 약이 돼요' },
+      { id: 'diet_bad', title: `줄일 음식: ${t.bad.slice(0, 3).join(', ')}`, why: `${p.type}에서 특히 부담이 되는 음식` },
+      { id: 'diet_time', title: `식사 시간 지키기 (${p.habits.breakfast}·${p.habits.lunch}·${p.habits.dinner})`, why: '위산 분비 리듬을 일정하게' }
+    ]
+  });
+
+  // 3) 운동·수면
+  const remain = Math.max(0, 150 - s.exMin);
+  sections.push({
+    title: '운동 · 수면 루틴',
+    items: [
+      { id: 'ex150', title: '주 150분 유산소 + 주 2회 근력', why: remain > 0 ? `최근 7일 ${s.exMin}분 · 이번 주 ${remain}분 더 채우면 달성` : `최근 7일 ${s.exMin}분 · 이미 목표를 채웠어요` },
+      { id: 'ex_after', title: '식후 10분 걷기 (하루 2회)', why: '식후 혈당 상승을 가장 쉽게 낮추는 방법' },
+      { id: 'sleep7', title: `수면 7시간 (${p.habits.sleep} → ${p.habits.wake})`, why: sh ? `지금 ${sh}시간 · 주말에도 같은 시간에 자고 일어나기` : '취침·기상 시간을 정해 두기' },
+      { id: 'weight', title: '주 1회 같은 시간에 체중 기록', why: '체중보다 4주 흐름이 중요해요' }
+    ]
+  });
+
+  // 4) 팔로업
+  const fu = [];
+  const hosp = p.hospital.slice().sort((a, b) => b.date.localeCompare(a.date));
+  if (hosp.length) fu.push({ id: 'fu_hosp', title: `${hosp[0].place} 재진 일정 확인`, why: `${hosp[0].date} ${hosp[0].note || '진료'} · 처방 약 복용 후 경과 확인` });
+  const cd = state.checkup.date;
+  const gl2 = num(state.checkup.glucose);
+  if (cd && cd.length >= 7) {
+    if (gl2 != null && gl2 >= 100) {
+      fu.push({
+        id: 'fu_glucose',
+        title: `공복혈당 6개월 뒤 재검 (${monthKoAfter(cd, 6)})`,
+        why: `${fmt(gl2)} · 공복혈당장애 의심 소견 — 100 미만으로 돌아왔는지 확인`
+      });
+    }
+    fu.push({ id: 'fu_check', title: `다음 건강검진 ${monthKoAfter(cd, 12)}`, why: `${ymKo(cd)} 수치와 같은 달에 받으면 비교가 쉬워요` });
+  } else {
+    fu.push({ id: 'fu_check', title: '올해 건강검진 결과로 수치 업데이트', why: '94년생은 2026년 무료 검진 대상 · 연말 몰리기 전에' });
+  }
+  fu.push({ id: 'fu_period', title: '생리 주기 3개월 기록', why: ci_text() });
+  sections.push({ title: '병원 · 재검 팔로업', items: fu });
+
+  return sections;
+}
+
+function nextYearMonth(ym) {
+  if (!ym || ym.length < 7) return '내년';
+  const y = Number(ym.slice(0, 4)) + 1;
+  return `${y}년 ${Number(ym.slice(5, 7))}월`;
+}
+function ymKo(ym) {
+  if (!ym || ym.length < 7) return '';
+  return `${Number(ym.slice(0, 4))}년 ${Number(ym.slice(5, 7))}월`;
+}
+function monthKoAfter(ym, n) {
+  if (!ym || ym.length < 7) return `${n}개월 뒤`;
+  const y = Number(ym.slice(0, 4));
+  const m = Number(ym.slice(5, 7)) - 1 + n;
+  return `${y + Math.floor(m / 12)}년 ${m % 12 + 1}월 무렵`;
+}
+function ci_text() {
+  const ci = cycleInfo();
+  if (!ci.has) return '기록하면 주기·단계가 자동 계산돼요';
+  return `지금 ${ci.phase} ${ci.day}일차 · 평균 ${ci.len}일`;
+}
+
+function checkKey(id, scope) {
+  return scope === 'long' ? 'L:' + id : today() + ':' + id;
+}
+function isChecked(id, scope) { return !!state.checks[checkKey(id, scope)]; }
+function toggleCheck(id, scope) {
+  const k = checkKey(id, scope);
+  if (state.checks[k]) delete state.checks[k]; else state.checks[k] = 1;
+  save(); renderPlan();
+}
+
+function renderPlan() {
+  if (!document.getElementById('shortPlan')) return;
+  const s = stats(7);
+  const d = dayData();
+  const goal = Math.max(200, Number(state.profile.waterGoal) || 1800);
+  const ci = cycleInfo();
+  const sh = sleepHours(state.profile.habits.wake, state.profile.habits.sleep);
+
+  const chips = [];
+  chips.push({ cls: (d.water || 0) >= goal ? 'good' : (d.water || 0) >= goal * 0.5 ? '' : 'warn', text: `오늘 물 ${Math.round((d.water || 0) / goal * 100)}%` });
+  chips.push({ cls: s.waterAvg >= goal ? 'good' : '', text: `7일 평균 ${fmt(s.waterAvg)}ml` });
+  if (sh) chips.push({ cls: sh >= 7 ? 'good' : 'warn', text: `수면 ${sh}시간` });
+  chips.push({ cls: s.exMin >= 150 ? 'good' : '', text: `7일 운동 ${s.exMin}분` });
+  chips.push({ cls: s.constip >= 2 ? 'warn' : 'good', text: `배변 ${s.stool}회${s.constip ? ' · 변비 ' + s.constip : ''}` });
+  chips.push({ cls: '', text: state.profile.type });
+  if (ci.has) chips.push({ cls: ci.phase === '생리기' ? 'warn' : '', text: `${ci.phase} ${ci.day}일차` });
+  chips.push({ cls: s.recordDays >= 4 ? 'good' : '', text: `7일 중 ${s.recordDays}일 기록` });
+  document.getElementById('statusChips').innerHTML = chips.map(c => `<span class="chip ${c.cls}">${esc(c.text)}</span>`).join('');
+
+  const SP = shortPlan();
+  document.getElementById('shortPlan').innerHTML = SP.map(it => {
+    const on = isChecked(it.id, 'short');
+    return `<li class="${on ? 'done' : ''}">
+      <button class="tick ${on ? 'on' : ''}" data-check="${esc(it.id)}" data-scope="short" aria-label="완료 표시">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg>
+      </button>
+      <div class="plan-body"><b>${esc(it.title)}</b><p>${esc(it.why)}</p></div>
+    </li>`;
+  }).join('');
+
+  const LP = longPlan();
+  document.getElementById('longPlan').innerHTML = LP.map(sec => `
+    <div class="lsection">
+      <h3>${esc(sec.title)}</h3>
+      <ul class="plan-list">
+        ${sec.items.map(it => {
+          const on = isChecked(it.id, 'long');
+          return `<li class="${on ? 'done' : ''}">
+            <button class="tick ${on ? 'on' : ''}" data-check="${esc(it.id)}" data-scope="long" aria-label="완료 표시">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg>
+            </button>
+            <div class="plan-body"><b>${esc(it.title)}</b><p>${esc(it.why)}</p></div>
+          </li>`;
+        }).join('')}
+      </ul>
+    </div>`).join('');
+
+  document.getElementById('planUpdated').textContent = `기록 ${s.recordDays}/7일`;
+}
+
+document.getElementById('shortPlan').addEventListener('click', e => {
+  const b = e.target.closest('[data-check]'); if (!b) return;
+  toggleCheck(b.dataset.check, b.dataset.scope);
+});
+document.getElementById('longPlan').addEventListener('click', e => {
+  const b = e.target.closest('[data-check]'); if (!b) return;
+  toggleCheck(b.dataset.check, b.dataset.scope);
+});
+
+/* --- 요약 복사 --- */
+function buildSummary() {
+  const p = state.profile, c = state.checkup, t = typeInfo();
+  const s = stats(7), s14 = stats(14);
+  const ci = cycleInfo();
+  const lines = [];
+  lines.push(`[건강 기록 요약 · ${lday(today())}]`);
+  const a = ageOf(p.birth);
+  lines.push(`■ 프로필: ${p.name || ''}${a ? ` (만 ${a}세)` : ''} · ${p.type}`);
+  const b = bmi();
+  if (b != null) lines.push(`  키 ${p.height}cm / 체중 ${p.weight}kg / BMI ${b}`);
+  lines.push(`  수면 ${p.habits.sleep}~${p.habits.wake}${sleepHours(p.habits.wake, p.habits.sleep) ? ` (${sleepHours(p.habits.wake, p.habits.sleep)}시간)` : ''} · 식사 ${p.habits.breakfast}/${p.habits.lunch}/${p.habits.dinner}`);
+  lines.push('');
+  lines.push('■ 최근 7일 기록');
+  lines.push(`- 물: 평균 ${fmt(s.waterAvg)}ml (목표 ${fmt(p.waterGoal)}ml, 달성 ${s.achieved}일, 기록 ${s.waterDays}일)`);
+  lines.push(`- 배변: 총 ${s.stool}회${s.constip ? ` (변비 ${s.constip}일)` : ''}${s.loose ? ` (묽음 ${s.loose}일)` : ''}`);
+  const exTxt = Object.keys(s.exBy).map(k => `${k} ${s.exBy[k]}분`).join(', ');
+  lines.push(`- 운동: ${s.exMin}분${exTxt ? ` (${exTxt})` : ''}`);
+  const tagTxt = Object.keys(s.tags).filter(k => s.tags[k]).sort((x, y) => s.tags[y] - s.tags[x]).map(k => `${k} ${s.tags[k]}`).join(', ');
+  lines.push(`- 식사: ${s.meals}끼${tagTxt ? ` · ${tagTxt}` : ''}`);
+  if (ci.has) lines.push(`- 생리: ${ci.phase} ${ci.day}일차 · 다음 예정 ${mday(ci.next)} · 평균 ${ci.len}일`);
+  lines.push(`- 최근 14일 물 평균: ${fmt(s14.waterAvg)}ml · 운동 ${s14.exMin}분`);
+  lines.push('');
+  lines.push('■ 건강검진');
+  if (c.date || checkRows().length) {
+    if (c.date) lines.push(`- 검진일: ${c.date}`);
+    const rows = checkRows();
+    if (rows.length) lines.push('- ' + rows.map(r => `${r.label} ${r.value}${r.unit === 'kg/m²' ? '' : r.unit}(${LBL[r.cls]})`).join(', '));
+    if (c.note) lines.push(`- 소견: ${c.note}`);
+  } else {
+    lines.push('- 아직 입력 전');
+  }
+  lines.push('');
+  lines.push('■ 병원 이력');
+  if (p.hospital.length) p.hospital.slice().sort((x, y) => y.date.localeCompare(x.date)).forEach(h => lines.push(`- ${h.date} ${h.place} ${h.note || ''}`.trim()));
+  else lines.push('- 없음');
+  lines.push(`■ 가족력: ${p.family.length ? p.family.map(f => `${f.name}${f.note ? '(' + f.note + ')' : ''}`).join(', ') : '특이사항 없음'}`);
+  lines.push('');
+  lines.push('■ 이번 주 실천');
+  shortPlan().forEach(it => lines.push(`- ${it.title} — ${it.why}`));
+  lines.push('');
+  lines.push('■ 장기 목표');
+  longPlan().forEach(sec => { lines.push(`[${sec.title}]`); sec.items.forEach(it => lines.push(`- ${it.title}`)); });
+  const dc = state.checks;
+  const done = Object.keys(dc).filter(k => k.startsWith(today() + ':')).length;
+  lines.push('');
+  lines.push(`■ 오늘 체크: ${done}개 완료`);
+  lines.push('(이 내용은 다영 님 건강노트 앱에서 자동 정리됐어요)');
+  return lines.join('\n');
+}
+
+function copyText(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    return navigator.clipboard.writeText(text);
+  }
+  return new Promise((res, rej) => {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus(); ta.select();
+    try { document.execCommand('copy'); res(); } catch (e) { rej(e); }
+    document.body.removeChild(ta);
+  });
+}
+
+document.getElementById('copySummary').addEventListener('click', () => {
+  const text = buildSummary();
+  copyText(text).then(() => toast('요약을 복사했어요. 나리에게 붙여넣어 주세요!'))
+    .catch(() => {
+      openSheet(`<h3>요약 (길게 눌러 복사)</h3>
+        <textarea id="sheetSummary" style="min-height:300px;font-size:12.5px">${esc(text)}</textarea>
+        <div class="btn-row"><button class="btn primary" data-close>닫기</button></div>`, () => {
+        const ta = document.getElementById('sheetSummary');
+        ta.focus(); ta.select();
+      });
+    });
+});
+
+/* ===== 검진·프로필 탭 ===== */
+function openSheet(html, after) {
+  const host = document.getElementById('sheetHost');
+  host.innerHTML = `<div class="sheet-wrap"><div class="sheet" role="dialog" aria-modal="true">${html}</div></div>`;
+  const wrap = host.firstElementChild;
+  wrap.addEventListener('click', e => {
+    if (e.target === wrap || e.target.closest('[data-close]')) closeSheet();
+  });
+  if (after) setTimeout(after, 30);
+}
+function closeSheet() { document.getElementById('sheetHost').innerHTML = ''; }
+
+function badgeHTML(cls, txt) {
+  if (!cls) return `<span class="badge">${esc(txt || '미입력')}</span>`;
+  return `<span class="badge ${cls}">${esc(LBL[cls])}</span>`;
+}
+
+function renderCheckTab() {
+  const p = state.profile;
+  document.getElementById('pName').value = p.name || '';
+  document.getElementById('pBirth').value = p.birth || '';
+  document.getElementById('pHeight').value = p.height || '';
+  document.getElementById('pWeight').value = p.weight || '';
+  const a = ageOf(p.birth);
+  document.getElementById('agePill').textContent = a ? `만 ${a}세` : '';
+
+  const sel = document.getElementById('pType');
+  sel.innerHTML = TYPE_NAMES.map(t => `<option value="${t}">${t} (${TYPES[t].han})</option>`).join('');
+  sel.value = p.type;
+
+  // check fields
+  const grid = document.getElementById('checkGrid');
+  grid.innerHTML = CHECK_FIELDS.map(f => `
+    <div class="cf">
+      <div class="cf-top"><span>${f.label}</span><span class="badge" id="bd_${f.k}">–</span></div>
+      <div style="display:flex;align-items:baseline;gap:3px">
+        <input type="number" inputmode="decimal" id="c_${f.k}" placeholder="${f.ph}" step="any">
+        <span class="cf-unit">${f.unit}</span>
+      </div>
+    </div>`).join('');
+  CHECK_FIELDS.forEach(f => {
+    const el = document.getElementById('c_' + f.k);
+    el.value = state.checkup[f.k] === '' || state.checkup[f.k] == null ? '' : state.checkup[f.k];
+    el.addEventListener('input', () => {
+      state.checkup[f.k] = el.value;
+      save();
+      refreshCheckBadges();
+      renderPlan();
+    });
+  });
+  document.getElementById('cDate').value = state.checkup.date || '';
+  document.getElementById('cNote').value = state.checkup.note || '';
+  document.getElementById('cDate').oninput = e => {
+    state.checkup.date = e.target.value; save(); refreshCheckBadges(); renderPlan(); updateCheckDateKo();
+  };
+  document.getElementById('cNote').oninput = e => {
+    state.checkup.note = e.target.value; save();
+  };
+
+  renderBmi();
+  refreshCheckBadges();
+  updateCheckDateKo();
+  renderGuide();
+  renderFamily();
+  renderHospital();
+  renderHabits();
+}
+
+function updateCheckDateKo() {
+  const el = document.getElementById('checkDateKo');
+  if (!el) return;
+  const ym = state.checkup.date || '';
+  el.textContent = ym && ym.length >= 7 ? `${Number(ym.slice(0, 4))}년 ${Number(ym.slice(5, 7))}월 검진 기록` : '검진일을 고르면 그 날짜 기준으로 플랜을 맞춰요';
+}
+
+function renderBmi() {
+  const b = bmi();
+  const el = document.getElementById('bmiVal');
+  const bd = document.getElementById('bmiBadge');
+  if (b == null) { el.textContent = '–'; bd.className = 'badge'; bd.textContent = '키·체중 입력'; return; }
+  el.textContent = b;
+  const cls = classify('bmi', b);
+  bd.className = 'badge ' + cls;
+  bd.textContent = b < 18.5 ? '저체중' : b < 23 ? '정상' : b < 25 ? '과체중' : '비만';
+}
+
+function refreshCheckBadges() {
+  CHECK_FIELDS.forEach(f => {
+    const el = document.getElementById('bd_' + f.k);
+    if (!el) return;
+    if (f.k === 'sys' || f.k === 'dia') {
+      const b = bpClass();
+      el.className = 'badge ' + (b || '');
+      el.textContent = b ? LBL[b] : '–';
+      return;
+    }
+    const cls = classify(f.k, state.checkup[f.k]);
+    el.className = 'badge ' + (cls || '');
+    el.textContent = cls ? LBL[cls] : '–';
+  });
+  const rows = checkRows();
+  const bad = rows.filter(r => r.cls === 'high').length;
+  const warn = rows.filter(r => r.cls === 'warn').length;
+  const pill = document.getElementById('checkPill');
+  if (!rows.length) { pill.textContent = '미입력'; return; }
+  pill.textContent = bad ? `관리필요 ${bad} · 주의 ${warn}` : warn ? `주의 ${warn}항목` : '모두 정상 범위';
+}
+
+function renderGuide() {
+  const t = typeInfo();
+  document.getElementById('guidePill').textContent = `${state.profile.type}`;
+  document.getElementById('guideBody').innerHTML = `
+    <div class="guide-head"><b>${t.han} ${esc(state.profile.type)}</b></div>
+    <p class="note" style="padding:0 0 8px">${esc(t.summary)}</p>
+    <div class="note" style="padding:0 0 8px"><b>장부 균형</b> · ${esc(t.organs)}<br><b>잘 살펴볼 점</b> · ${esc(t.care)}</div>
+    <div class="small" style="font-weight:800;color:var(--good);margin-top:6px">이로운 음식</div>
+    <div class="glist">${t.good.map(g => `<span>${esc(g)}</span>`).join('')}</div>
+    <div class="small" style="font-weight:800;color:var(--danger);margin-top:10px">줄일 음식</div>
+    <div class="glist bad">${t.bad.map(g => `<span>${esc(g)}</span>`).join('')}</div>
+    <p class="note" style="padding:10px 0 0">체질은 한의사 진단으로 확인하는 참고 정보예요.</p>`;
+}
+
+function renderFamily() {
+  const list = document.getElementById('famList');
+  const f = state.profile.family;
+  list.innerHTML = f.length ? f.map(x => `
+    <li class="item">
+      <div class="it-main">
+        <div class="it-title">${esc(x.name)}</div>
+        ${x.note ? `<div class="it-sub">${esc(x.note)}</div>` : ''}
+      </div>
+      <button class="del" data-edit-fam="${x.id}" aria-label="가족력 수정">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10-10-4-4L4 16z"/><path d="M14 6l4 4"/></svg>
+      </button>
+      <button class="del" data-del-fam="${x.id}" aria-label="가족력 삭제">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </li>`).join('') : '<li class="empty">특이사항 없음</li>';
+}
+
+function renderHospital() {
+  const list = document.getElementById('hospList');
+  const h = state.profile.hospital.slice().sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  list.innerHTML = h.length ? h.map(x => `
+    <li class="item">
+      <div class="it-main">
+        <div class="it-top"><span class="it-time">${esc(x.date || '')}</span><span class="it-title">${esc(x.place || '')}</span></div>
+        ${x.note ? `<div class="it-sub">${esc(x.note)}</div>` : ''}
+      </div>
+      <button class="del" data-edit-hosp="${x.id}" aria-label="병원 이력 수정">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10-10-4-4L4 16z"/><path d="M14 6l4 4"/></svg>
+      </button>
+      <button class="del" data-del-hosp="${x.id}" aria-label="병원 이력 삭제">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </li>`).join('') : '<li class="empty">아직 없음</li>';
+}
+
+function renderHabits() {
+  const h = state.profile.habits;
+  const map = { hWake: 'wake', hSleep: 'sleep', hWork: 'work', hWorkEnd: 'workEnd', hBreakfast: 'breakfast', hLunch: 'lunch', hDinner: 'dinner', hSnack: 'snack' };
+  Object.keys(map).forEach(id => {
+    const el = document.getElementById(id);
+    el.value = h[map[id]] || '';
+    el.oninput = () => { state.profile.habits[map[id]] = el.value; save(); renderPlan(); };
+  });
+}
+
+document.getElementById('pType').addEventListener('change', e => {
+  state.profile.type = e.target.value; save(true);
+  renderGuide(); renderPlan(); renderToday();
+  toast(state.profile.type + ' 기준으로 플랜을 다시 짰어요');
+});
+
+['pName', 'pBirth', 'pHeight', 'pWeight'].forEach(id => {
+  const el = document.getElementById(id);
+  el.addEventListener('input', () => {
+    const map = { pName: 'name', pBirth: 'birth', pHeight: 'height', pWeight: 'weight' };
+    state.profile[map[id]] = el.value;
+    save();
+    if (id === 'pBirth') { const a = ageOf(state.profile.birth); document.getElementById('agePill').textContent = a ? `만 ${a}세` : ''; }
+    if (id === 'pHeight' || id === 'pWeight') { renderBmi(); refreshCheckBadges(); renderPlan(); }
+  });
+});
+
+/* 가족력 */
+function openFamSheet(editId) {
+  const cur = editId ? state.profile.family.find(x => x.id === editId) : null;
+  openSheet(`<h3>${cur ? '가족력 수정' : '가족력 추가'}</h3>
+    <div class="field"><label class="f">누구 · 어떤 병</label><input type="text" id="sheetFamName" placeholder="예: 어머니 고혈압" value="${cur ? esc(cur.name) : ''}"></div>
+    <div class="field" style="margin-top:9px"><label class="f">메모 (선택)</label><input type="text" id="sheetFamNote" placeholder="예: 60대 발병" value="${cur ? esc(cur.note || '') : ''}"></div>
+    <div class="btn-row"><button class="btn ghost" data-close>취소</button><button class="btn primary" id="sheetFamSave">저장</button></div>`, () => {
+    document.getElementById('sheetFamName').focus();
+    document.getElementById('sheetFamSave').onclick = () => {
+      const name = document.getElementById('sheetFamName').value.trim();
+      if (!name) { toast('내용을 입력해 주세요'); return; }
+      const note = document.getElementById('sheetFamNote').value.trim();
+      if (cur) { cur.name = name; cur.note = note; }
+      else state.profile.family.push({ id: uid(), name, note });
+      save(true); closeSheet(); renderFamily(); renderPlan(); toast(cur ? '가족력을 수정했어요' : '가족력을 추가했어요');
+    };
+  });
+}
+document.getElementById('famAdd').addEventListener('click', () => openFamSheet(null));
+document.getElementById('famList').addEventListener('click', e => {
+  const ed = e.target.closest('[data-edit-fam]');
+  if (ed) { openFamSheet(ed.dataset.editFam); return; }
+  const b = e.target.closest('[data-del-fam]'); if (!b) return;
+  state.profile.family = state.profile.family.filter(x => x.id !== b.dataset.delFam);
+  save(); renderFamily(); renderPlan();
+});
+
+/* 병원 이력 */
+function openHospSheet(editId) {
+  const cur = editId ? state.profile.hospital.find(x => x.id === editId) : null;
+  const ym = today().slice(0, 7);
+  openSheet(`<h3>${cur ? '병원 이력 수정' : '병원 이력 추가'}</h3>
+    <div class="field"><label class="f">진료 시기</label><input type="month" id="sheetHospDate" value="${cur ? esc(cur.date || ym) : ym}"></div>
+    <div class="field" style="margin-top:9px"><label class="f">병원 이름</label><input type="text" id="sheetHospPlace" placeholder="예: 수피부과의원" value="${cur ? esc(cur.place || '') : ''}"></div>
+    <div class="field" style="margin-top:9px"><label class="f">메모</label><input type="text" id="sheetHospNote" placeholder="예: 진료 및 저녁 약 복용" value="${cur ? esc(cur.note || '') : ''}"></div>
+    <div class="btn-row"><button class="btn ghost" data-close>취소</button><button class="btn primary" id="sheetHospSave">저장</button></div>`, () => {
+    document.getElementById('sheetHospPlace').focus();
+    document.getElementById('sheetHospSave').onclick = () => {
+      const place = document.getElementById('sheetHospPlace').value.trim();
+      if (!place) { toast('병원 이름을 입력해 주세요'); return; }
+      const date = document.getElementById('sheetHospDate').value || ym;
+      const note = document.getElementById('sheetHospNote').value.trim();
+      if (cur) { cur.date = date; cur.place = place; cur.note = note; }
+      else state.profile.hospital.push({ id: uid(), date, place, note });
+      save(true); closeSheet(); renderHospital(); renderPlan(); toast(cur ? '병원 이력을 수정했어요' : '병원 이력을 추가했어요');
+    };
+  });
+}
+document.getElementById('hospAdd').addEventListener('click', () => openHospSheet(null));
+document.getElementById('hospList').addEventListener('click', e => {
+  const ed = e.target.closest('[data-edit-hosp]');
+  if (ed) { openHospSheet(ed.dataset.editHosp); return; }
+  const b = e.target.closest('[data-del-hosp]'); if (!b) return;
+  state.profile.hospital = state.profile.hospital.filter(x => x.id !== b.dataset.delHosp);
+  save(); renderHospital(); renderPlan();
+});
+
+/* ===== 기록·설정 탭 ===== */
+let histMetric = 'water';
+function renderHistory() {
+  const goal = Math.max(200, Number(state.profile.waterGoal) || 1800);
+  const keys = windowDays(7);
+  const s = stats(7);
+  const isEx = histMetric === 'ex';
+  const val = k => {
+    const d = state.days[k];
+    if (!d) return 0;
+    return isEx ? (d.exercises || []).reduce((a, e) => a + (Number(e.min) || 0), 0) : (d.water || 0);
+  };
+  const unit = isEx ? '분' : 'ml';
+  const maxV = Math.max(isEx ? 30 : goal, ...keys.map(val));
+  document.getElementById('waterChart').innerHTML = keys.map(k => {
+    const v = val(k);
+    const h = Math.round(v / maxV * 100);
+    return `<div class="col ${k === today() ? 'today' : ''}" title="${mday(k)} ${fmt(v)}${unit}">
+      <div class="bar"><i style="height:${h}%"></i></div>
+      <div class="day">${mday(k).split('/')[1]}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('waterAvgPill').textContent = isEx
+    ? `7일 ${s.exMin}분`
+    : `기록 ${s.waterDays}일 · 평균 ${fmt(s.waterAvg)}ml`;
+  document.querySelectorAll('#metricSeg button').forEach(b => b.classList.toggle('on', b.dataset.metric === histMetric));
+
+  const stat = [
+    ['물 달성', `${s.achieved}일 / 7일`],
+    ['배변', `${s.stool}회`],
+    ['운동', `${s.exMin}분`],
+    ['기록한 날', `${s.recordDays}일`]
+  ];
+  document.getElementById('weekStats').innerHTML = stat.map(([a, b]) =>
+    `<div class="stat"><span>${a}</span><b>${b}</b></div>`).join('');
+
+  // 30일 히트맵
+  const k30 = windowDays(30);
+  document.getElementById('heat30').innerHTML = k30.map(k => {
+    const d = state.days[k];
+    let n = 0;
+    if (d) {
+      if (d.water > 0) n++;
+      if (d.meals && d.meals.length) n++;
+      if (d.exercises && d.exercises.length) n++;
+      if (d.stool && d.stool.count) n++;
+    }
+    const lvl = n === 0 ? '' : n === 1 ? 'l1' : n <= 2 ? 'l2' : 'l3';
+    return `<i class="${lvl} ${k === today() ? 'today' : ''}" title="${mday(k)} 기록 ${n}종"></i>`;
+  }).join('');
+
+  // 생리 기록
+  const ps = state.periods.slice().sort((a, b) => b.start.localeCompare(a.start));
+  document.getElementById('periodList').innerHTML = ps.length ? ps.map((p, i) => {
+    const len = p.end ? diffDays(p.start, p.end) + 1 : diffDays(p.start, today()) + 1;
+    const prev = ps[i + 1];
+    const gap = prev ? diffDays(prev.start, p.start) : null;
+    return `<li class="item">
+      <div class="it-main">
+        <div class="it-top"><span class="it-time">${mday(p.start)}</span><span class="it-title">${p.end ? '생리 기록' : '진행 중'}</span></div>
+        <div class="it-sub">${len}일${gap ? ` · 지난 주기 ${gap}일` : ''}${p.end ? ` (${mday(p.end)} 종료)` : ''}</div>
+      </div>
+      <button class="del" data-del-period="${p.id}" aria-label="생리 기록 삭제">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </li>`;
+  }).join('') : '<li class="empty">기록이 없어요. 오늘 탭에서 생리 시작을 눌러 보세요.</li>';
+
+  document.getElementById('themeToggleBtn').textContent = state.ui.theme === 'dark' ? '끄기' : '켜기';
+}
+document.getElementById('periodList').addEventListener('click', e => {
+  const b = e.target.closest('[data-del-period]'); if (!b) return;
+  state.periods = state.periods.filter(p => p.id !== b.dataset.delPeriod);
+  save(true); renderHistory(); renderToday(); renderPlan();
+  toast('생리 기록을 지웠어요');
+});
+document.getElementById('metricSeg').addEventListener('click', e => {
+  const b = e.target.closest('[data-metric]'); if (!b) return;
+  histMetric = b.dataset.metric;
+  renderHistory();
+});
+
+/* --- 테마 --- */
+const SUN = '<path d="M12 4v2M12 18v2M4 12H2M22 12h-2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/><circle cx="12" cy="12" r="4"/>';
+const MOON = '<path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/>';
+function applyTheme() {
+  const dark = state.ui.theme === 'dark';
+  document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  document.getElementById('themeColor').setAttribute('content', dark ? '#0e1613' : '#f6f7f3');
+  document.getElementById('themeIcon').innerHTML = dark ? SUN : MOON;
+  const b = document.getElementById('themeToggleBtn');
+  if (b) b.textContent = dark ? '끄기' : '켜기';
+}
+document.getElementById('themeBtn').addEventListener('click', () => {
+  state.ui.theme = state.ui.theme === 'dark' ? 'light' : 'dark';
+  save(true); applyTheme();
+});
+document.getElementById('themeToggleBtn').addEventListener('click', () => {
+  state.ui.theme = state.ui.theme === 'dark' ? 'light' : 'dark';
+  save(true); applyTheme();
+});
+
+/* --- 내보내기 / 가져오기 / 초기화 --- */
+document.getElementById('exportBtn').addEventListener('click', () => {
+  try {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `health-planner-${today()}.json`;
+    document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 800);
+    toast('JSON 파일로 내보냈어요');
+  } catch (e) { toast('내보내기에 실패했어요'); }
+});
+document.getElementById('importBtn').addEventListener('click', () => document.getElementById('importFile').click());
+document.getElementById('importFile').addEventListener('change', e => {
+  const f = e.target.files && e.target.files[0];
+  if (!f) return;
+  const fr = new FileReader();
+  fr.onload = () => {
+    let data;
+    try { data = JSON.parse(fr.result); } catch (err) { toast('JSON 파일을 읽지 못했어요'); return; }
+    if (!data || !data.profile || !data.days) { toast('건강노트에서 내보낸 파일이 아니에요'); return; }
+    const days = Object.keys(data.days || {}).length;
+    openSheet(`<h3>데이터 가져오기</h3>
+      <p class="note" style="padding:0 0 10px">지금 기기의 기록을 이 파일 내용으로 바꿉니다.<br>파일 기록: ${days}일 · 프로필 ${esc((data.profile && data.profile.name) || '')}</p>
+      <div class="btn-row"><button class="btn ghost" data-close>취소</button><button class="btn primary" id="sheetImportOk">바꾸기</button></div>`, () => {
+      document.getElementById('sheetImportOk').addEventListener('click', () => {
+        state = migrate(data);
+        save(true); closeSheet(); renderAll(); toast('데이터를 가져왔어요');
+      });
+    });
+  };
+  fr.readAsText(f);
+  e.target.value = '';
+});
+document.getElementById('resetBtn').addEventListener('click', () => {
+  openSheet(`<h3>정말 초기화할까요?</h3>
+    <p class="note" style="padding:0 0 10px">모든 기록·검진 수치가 지워지고 처음 상태로 돌아갑니다. 되돌릴 수 없어요.<br>먼저 <b>내보내기</b>로 백업해 두는 걸 권해요.</p>
+    <div class="btn-row"><button class="btn ghost" data-close>취소</button><button class="btn danger" id="sheetResetOk">초기화</button></div>`, () => {
+    document.getElementById('sheetResetOk').addEventListener('click', () => {
+      localStorage.removeItem(KEY);
+      state = defaults();
+      save(true); closeSheet(); renderAll(); toast('처음 상태로 돌아갔어요');
+    });
+  });
+});
+
+/* --- 탭 --- */
+function showTab(name) {
+  ['today', 'plan', 'check', 'history'].forEach(t => {
+    document.getElementById('view-' + t).classList.toggle('hidden', t !== name);
+  });
+  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.tab === name));
+  if (name === 'plan') renderPlan();
+  if (name === 'today') renderToday();
+  if (name === 'check') { renderBmi(); refreshCheckBadges(); }
+  if (name === 'history') renderHistory();
+  window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+}
+document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
+
+window.addEventListener('scroll', () => {
+  document.getElementById('topbar').classList.toggle('scrolled', window.scrollY > 4);
+}, { passive: true });
+
+/* --- PWA manifest (파일 하나로 설치 가능하게) --- */
+function injectManifest() {
+  try {
+    const icon = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#119d8b"/><path d="M32 48s-14-8.6-14-18a8 8 0 0 1 14-5.3A8 8 0 0 1 46 30c0 9.4-14 18-14 18z" fill="#fff"/></svg>');
+    const manifest = {
+      name: '다영 님 건강노트', short_name: '건강노트', start_url: './', display: 'standalone',
+      background_color: '#f5f7f3', theme_color: '#119d8b', lang: 'ko',
+      icons: [{ src: icon, sizes: 'any', type: 'image/svg+xml', purpose: 'any maskable' }]
+    };
+    const link = document.createElement('link');
+    link.rel = 'manifest';
+    link.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' }));
+    document.head.appendChild(link);
+  } catch (e) { /* 설치 메타는 없어도 동작 */ }
+}
+
+/* --- 초기화 --- */
+function renderAll() {
+  applyTheme();
+  renderToday();
+  renderPlan();
+  renderCheckTab();
+  renderHistory();
+  const ci = cycleInfo();
+  document.getElementById('brandSub').textContent = ci.has
+    ? `${state.profile.type} · ${ci.phase} ${ci.day}일차`
+    : `${state.profile.type} · 오늘 기록하면 플랜이 바뀌어요`;
+}
+injectManifest();
+renderAll();
+// 저장 가능 여부 확인 (일부 브라우저는 파일로 열면 저장을 막음)
+try {
+  localStorage.setItem('hp-check', '1');
+  localStorage.removeItem('hp-check');
+} catch (e) {
+  setTimeout(() => toast('이 브라우저에서는 기록 저장이 막혀 있어요. Chrome으로 열어 주세요.'), 900);
+}
+document.getElementById('mealTime').value = nowHM();
+document.getElementById('mealType').value = guessMealType();
+
+</script>
+</body>
+</html>
