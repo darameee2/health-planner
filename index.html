@@ -1785,7 +1785,7 @@ function longPlan() {
     },
     {
       id: 'brain_water',
-      title: '물 1.5L · 식후 졸림 줄이기',
+      title: `물 ${Math.round((Math.max(200, Number(p.waterGoal) || 1800)) / 100) / 10}L · 식후 졸림 줄이기`,
       why: '식후 혈당이 급하게 오르면 졸리고 머리가 멍해져요 · 식후 걷기가 그대로 약이 돼요'
     },
     {
@@ -2171,7 +2171,7 @@ function renderTodayGoals() {
 function brainDone() {
   const d = dayData();
   const b = d.brain || {};
-  const goal = Math.max(500, Number(state.goals.waterBrain) || 1500);
+  const goal = Math.max(500, Number(state.profile.waterGoal) || 1800);
   let n = 0;
   if (b.meds) n++;
   if ((d.water || 0) >= goal) n++;
@@ -2185,7 +2185,7 @@ function renderBrain() {
   if (!host) return;
   const d = dayData();
   const b = d.brain || (d.brain = { meds: false, sleep: '', slip: '', memo: '' });
-  const goal = Math.max(500, Number(state.goals.waterBrain) || 1500);
+  const goal = Math.max(500, Number(state.profile.waterGoal) || 1800);
   const water = d.water || 0;
   const waterOn = water >= goal;
   const fog = fogStats(7);
