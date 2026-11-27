@@ -1682,7 +1682,7 @@ function longPlan() {
     {
       id: 'lp_glucose',
       title: `공복혈당 ${g.now != null ? g.now : '–'} → ${g.target} 미만`,
-      why: `2026-08 검진 '공복혈당장애 의심'${g.past != null ? ` · ${g.pastYear}년은 ${g.past}` : ''} · 6개월 뒤 재검(${monthKoAfter(state.checkup.date, 6)})에서 100 미만이 목표`
+      why: `2026-08 검진 '공복혈당장애 의심'${g.past != null ? ` · ${g.pastYear}년은 ${g.past}` : ''} · 6개월 뒤 재검(${monthKoAfter(state.checkup.date, 6)})에서 ${g.target} 미만 확인이 목표`
     },
     {
       id: 'lp_walk',
