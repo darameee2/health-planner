@@ -1826,6 +1826,13 @@ function longPlan() {
   if (state.checkup.date) {
     fu.push({ id: 'fu_check', title: `다음 국가건강검진 ${monthKoAfter(state.checkup.date, 12)}`, why: '허리둘레·공복혈당을 같은 달에 재면 2026년과 바로 비교돼요' });
   }
+  if (p.family.length) {
+    fu.push({
+      id: 'fu_fam',
+      title: `가족력(${p.family.map(f => f.name).slice(0, 2).join(', ')}) 관련 항목은 6개월 간격으로`,
+      why: '가족력이 있는 질환은 검진 주기를 짧게 잡는 편이 안전해요'
+    });
+  }
   fu.push({ id: 'fu_period', title: '생리 주기 3개월 기록', why: ci_text() });
   sections.push({ title: '병원 · 재검 팔로업', items: fu });
 
